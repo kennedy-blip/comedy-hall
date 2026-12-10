@@ -1,0 +1,18 @@
+{
+  "episode": "EP01",
+  "title": "Sasa",
+  "background": "../concept/assets/04-social-vertical.jpg",
+  "characters": {
+    "zawadi":  { "voice": "sw-KE-ZuriNeural",     "rate": "-2%",  "pitch": "+18Hz", "color": "&H0020B0FF&" },
+    "kim":     { "voice": "en-KE-ChilembaNeural", "rate": "-6%",  "pitch": "-12Hz", "color": "&H006E2EFF&" },
+    "shanice": { "voice": "sw-KE-ZuriNeural",     "rate": "+14%", "pitch": "+45Hz", "color": "&H00C0D32A&" },
+    "dmitri":  { "voice": "en-KE-AsiliaNeural",   "rate": "-10%", "pitch": "-30Hz", "color": "&H00FF7B8F&" }
+  },
+  "lines": [
+    { "speaker": "zawadi",  "text": "Karibuni Comedy Hall. Episode one. Leo tunaanza na fact moja: nani alijua kwamba neno sasa inaweza kumaanisha hello, what's up, na goodbye, wote kwa sentence moja? Nimesoma hadi three a.m. nika-confirm. So, tumemaliza. Tutanane next week." },
+    { "speaker": "kim",     "text": "Aaah, stop. Stop. Zawadi, wewe ni producer ama ni librarian? Sasa... you see? I just used it. Three times. That is craft. Sikilizeni, mimi nilikuwa radio before podcast ilikuwa mambo ya dot com." },
+    { "speaker": "shanice", "text": "Kim, babe, nobody understands your references. Ni kama wewe umetoka two thousand and nine. Na unajifanya umeenda London. Ulikuwa huko wiki tatu." },
+    { "speaker": "kim",     "text": "Three weeks is a long time! I learned things. I learned how to queue." },
+    { "speaker": "dmitri",  "text": "In Russia we say, the guest who arrives late is the guest who brings the plot. In Kenya I learned, the matatu that arrives late still charges you full fare. Ndio hivyo. Lakini sasa, hii ndio shida yangu." }
+  ]
+}

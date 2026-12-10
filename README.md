@@ -36,3 +36,11 @@ docs/COMEDY_HALL.md           the full strategy note
 ```
 
 All cast imagery is AI-generated concept art. The voices are synthetic; the characters are fictional.
+
+## If the budget is zero
+
+Start with [`docs/NO-MONEY-PATH.md`](docs/NO-MONEY-PATH.md) — the same idea resequenced around no capital: sell the output before you build the machine, and use `studio/` (free Kenyan TTS + ffmpeg) to make clips today.
+
+```bash
+cd studio && python3 voices.py episode.example.json && python3 build.py episode.example.json
+```
