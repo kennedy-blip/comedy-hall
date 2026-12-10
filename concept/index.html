@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comedy Hall — product concept</title>
+<meta name="description" content="A mobile-first virtual comedy studio: four Kenyan characters, Sheng voices, and one episode that becomes six publishable videos.">
+<style>
+  :root{
+    --bg:#0b0810; --bg2:#120d18; --panel:#171021; --panel2:#1e1529;
+    --ink:#f6f0e8; --muted:#a79cb4; --line:#2c2138;
+    --pink:#ff2e6e; --amber:#ffb020; --teal:#2ad3c0;
+    --serif:ui-serif,Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 80% -10%, rgba(255,46,110,.16), transparent 60%),
+                     radial-gradient(700px 500px at 0% 10%, rgba(42,211,192,.08), transparent 60%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  a{color:var(--amber)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;margin:0}
+  p{margin:0 0 1em}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(11,8,16,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:58px;overflow-x:auto;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav .brand{font-family:var(--serif);font-size:17px;white-space:nowrap}
+  nav .brand b{color:var(--pink)}
+  nav a{color:var(--muted);text-decoration:none;font-size:13.5px;white-space:nowrap}
+  nav a:hover{color:var(--ink)}
+
+  section{padding:74px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:0}
+  .sec-head{display:flex;gap:18px;align-items:baseline;margin-bottom:28px;flex-wrap:wrap}
+  .num{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:6px}
+  h2{font-size:clamp(26px,3.6vw,40px);line-height:1.15;max-width:22ch}
+
+  /* hero */
+  header.hero{padding:64px 0 0}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .hero h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.03em}
+  .hero h1 em{font-style:normal;color:var(--pink)}
+  .lede{font-size:19px;color:#ded5e8;max-width:34ch;margin-top:20px}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted)}
+  .tag.hot{border-color:rgba(255,46,110,.5);color:#ffb3c7;background:rgba(255,46,110,.08)}
+  .heroimg{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(255,46,110,.45)}
+  .heroimg img{display:block;width:100%;height:100%;object-fit:cover}
+  .heroimg .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#e9dfe9;background:linear-gradient(transparent,rgba(8,5,12,.9))}
+
+  /* audio card */
+  .player{margin-top:34px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .playbtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:17px;cursor:pointer;flex:0 0 auto;display:grid;place-items:center;transition:transform .15s}
+  .playbtn:hover{transform:scale(1.06)}
+  .player .meta{flex:1 1 220px;min-width:190px}
+  .player .meta b{display:block;font-size:15px}
+  .player .meta span{font-size:12.5px;color:var(--muted)}
+  .bar{flex:1 1 100%;height:5px;border-radius:99px;background:#2a1f38;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--pink));border-radius:99px;transition:width .25s linear}
+  .time{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:78px;text-align:right}
+
+  /* generic cards */
+  .cards{display:grid;gap:16px}
+  .c2{grid-template-columns:repeat(2,1fr)}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p:last-child{margin-bottom:0}
+  .card.yes{border-top:3px solid var(--teal)}
+  .card.no{border-top:3px solid var(--pink)}
+  .card .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+
+  /* cast */
+  .cast{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cast .who{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+  .cast .who:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+  .cast .who h3{font-size:18px}
+  .cast .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:4px 0 14px;display:block}
+  .cast dl{margin:0;font-size:13.5px}
+  .cast dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-top:12px}
+  .cast dd{margin:3px 0 0;color:#ded5e8}
+  .cast .line{font-family:var(--serif);font-style:italic;color:#efe6f2;margin-top:16px;font-size:14.5px;line-height:1.5;border-left:2px solid var(--c);padding-left:12px}
+
+  /* transcript */
+  .script{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px 22px;max-height:430px;overflow:auto}
+  .script .ln{padding:14px 0;border-bottom:1px dashed #291e35;font-size:15px}
+  .script .ln:last-child{border-bottom:0}
+  .script .sp{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+  .script .sw{color:var(--amber)}
+  .twocol{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+
+  /* figures */
+  figure{margin:0}
+  figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+  .tall img{aspect-ratio:9/16;object-fit:cover}
+
+  /* pipeline */
+  .pipe{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 14px;position:relative}
+  .step .n{font-family:var(--mono);font-size:10.5px;color:var(--pink);letter-spacing:.14em}
+  .step b{display:block;font-size:14px;margin:8px 0 6px;font-family:var(--sans)}
+  .step span{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .step.cost{border-color:rgba(42,211,192,.35);background:rgba(42,211,192,.05)}
+  .step.cost b{color:var(--teal)}
+
+  /* calculator */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .ctl{margin-bottom:22px}
+  .ctl label{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;margin-bottom:8px}
+  .ctl label b{font-family:var(--mono);color:var(--amber);font-weight:500}
+  input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:9px;background:#2c2138;outline:0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--pink);border:2px solid #1a1224;cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--pink);border:2px solid #1a1224;cursor:pointer}
+  select{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13.5px;font-family:var(--sans)}
+  .out{background:linear-gradient(165deg,#1d1329,#150e20);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .big{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink)}
+  .big small{font-size:15px;color:var(--muted);font-family:var(--sans);display:block;margin-top:8px;letter-spacing:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 0;border-bottom:1px solid #261c33;vertical-align:top}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  td.r,th.r{text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+  .bad{color:#ff6f8e}
+  .good{color:var(--teal)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+
+  /* phone */
+  .phonewrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+  .phone{width:300px;margin:0 auto;background:#0a0710;border:8px solid #241a31;border-radius:38px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+  .screen{background:var(--bg2);border-radius:26px;padding:16px;min-height:520px;position:relative;overflow:hidden}
+  .screen .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em}
+  .screen h4{font-family:var(--serif);font-size:20px;margin:16px 0 4px;line-height:1.2}
+  .screen .sub{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+  .chip{display:block;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12px;margin-bottom:8px;background:var(--panel)}
+  .chip b{display:block;font-size:12.5px;margin-bottom:2px}
+  .chip span{color:var(--muted);font-size:11px}
+  .chip.sel{border-color:var(--pink);background:rgba(255,46,110,.09)}
+  .cta{position:absolute;left:16px;right:16px;bottom:16px;background:var(--pink);color:#fff;text-align:center;padding:12px;border-radius:12px;font-size:13px;font-weight:600}
+  .prog{height:6px;background:#2a1f38;border-radius:99px;overflow:hidden;margin:12px 0 6px}
+  .prog i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--amber),var(--pink))}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+  .tab.on{background:var(--ink);color:#14101a;border-color:var(--ink)}
+
+  /* risk */
+  .risk{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .risk .r{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:12px;padding:18px}
+  .risk .r h3{font-size:16px;margin-bottom:6px}
+  .risk .r p{font-size:13.5px;color:#cfc5d8;margin:0}
+  .risk .r .fix{display:block;margin-top:10px;font-size:12.5px;color:var(--teal)}
+
+  /* roadmap */
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .ph{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .ph .w{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+  .ph h3{font-size:16px;margin:8px 0 10px}
+  .ph ul{margin:0;padding-left:16px;font-size:13px;color:#cfc5d8}
+  .ph li{margin-bottom:6px}
+
+  .quote{font-family:var(--serif);font-size:clamp(22px,3.2vw,34px);line-height:1.35;max-width:30ch;margin:0 auto;text-align:center;color:#f0e7f4}
+  .quote em{color:var(--pink);font-style:normal}
+
+  footer{border-top:1px solid var(--line);padding:44px 0 70px;color:var(--muted);font-size:13.5px}
+  .filenote{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:13px;color:#cfc5d8}
+
+  @media (max-width:960px){
+    .hero-grid,.twocol,.calc,.phonewrap{grid-template-columns:1fr}
+    .cast,.c4,.pipe,.road,.risk{grid-template-columns:repeat(2,1fr)}
+    .c3{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    body{font-size:16px}
+    section{padding:52px 0}
+    .cast,.c4,.c2,.pipe,.road,.risk,.c3{grid-template-columns:1fr}
+    .hero h1{font-size:clamp(38px,11vw,54px)}
+    .phone{width:100%;max-width:320px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">Comedy<b>Hall</b></span>
+  <a href="#reframe">Reframe</a>
+  <a href="#cast">The cast</a>
+  <a href="#listen">Listen</a>
+  <a href="#room">The room</a>
+  <a href="#money">Money</a>
+  <a href="#exports">Exports</a>
+  <a href="#phone">On the phone</a>
+  <a href="#risks">What breaks</a>
+  <a href="#plan">Plan</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Product concept · Dec 2026</span>
+      <h1>Four Kenyans.<br>One room.<br><em>One word,<br>three meanings.</em></h1>
+      <p class="lede">A mobile-first comedy studio where you build a recurring cast, shape the argument, and turn one episode into six publishable videos.</p>
+      <div class="tagrow">
+        <span class="tag hot">Sheng-first voices</span>
+        <span class="tag">4-host ensemble</span>
+        <span class="tag">25 min episode</span>
+        <span class="tag">9:16 clips</span>
+        <span class="tag">BTS export</span>
+      </div>
+    </div>
+    <figure class="heroimg">
+      <img src="assets/01-cast-studio.jpg" alt="Concept still of the four hosts in the Comedy Hall studio">
+      <div class="cap">Concept still · AI-generated · the visual ceiling, not the recommendation</div>
+    </figure>
+  </div>
+
+  <div class="player">
+    <button class="playbtn" id="play" aria-label="Play pilot episode">▶</button>
+    <div class="meta">
+      <b>Pilot · Ep.1 “Sasa”</b>
+      <span>2 min 24 s · four voices, one real recording, no video</span>
+    </div>
+    <span class="time" id="time">0:00 / 2:24</span>
+    <div class="bar"><i id="fill"></i></div>
+    <audio id="audio" preload="metadata" src="assets/pilot-ep1.mp3"></audio>
+  </div>
+  <p class="small muted" style="margin-top:14px">This is the actual output of the pipeline — script, four voices, one take, stitched. Listen first, look second. If it isn't funny here, no amount of lip-sync fixes it.</p>
+</div></header>
+
+<section id="reframe"><div class="wrap">
+  <div class="sec-head"><span class="num">01 / reframe</span><h2>You are not building a video generator. You're building a show factory.</h2></div>
+  <p class="muted" style="max-width:62ch">The unit of value isn't “a video”. It's <em>another episode of a show I already like, with people I already know.</em> That is why sitcoms, radio and podcasts work — and why one-off AI skits don't. The whole architecture follows from that sentence.</p>
+  <div class="cards c2" style="margin-top:28px">
+    <div class="card yes">
+      <span class="k">The product</span>
+      <h3>A recurring cast with a writing engine</h3>
+      <p>Four characters with opposing <b>drives</b>, five repeatable episode formats, voices that sound like Nairobi, and a shot bank you never re-generate. Every episode is cheap because you reuse everything except the words.</p>
+      <p class="small muted">Defensible asset: the cast + the voice models + the lexicon. Not the API.</p>
+    </div>
+    <div class="card no">
+      <span class="k">The trap</span>
+      <h3>“One prompt → 25-minute video”</h3>
+      <p>1,500 seconds of generative video at $0.40/s, times an honest 1.8 retakes, is <b class="bad">≈ $1,080 per episode</b>. It also can't hold faces, wardrobe or lighting across 150+ shots, and it takes an hour to find out it wasn't funny.</p>
+      <p class="small muted">Nobody sells that at a Kenyan consumer price. Don't build the demo that can't become the product.</p>
+    </div>
+  </div>
+  <div class="cards c3" style="margin-top:16px">
+    <div class="card"><span class="k">Ship order</span><h3>Audio first</h3><p class="small">Script → voices → <i>is it funny?</i> → faces. You get 50× faster iteration and 10× lower cost, and you learn the only thing that matters before you spend on pixels.</p></div>
+    <div class="card"><span class="k">Visual strategy</span><h3>Half-step stylised</h3><p class="small">Real proportions, slightly graphic light. It absorbs lip-sync error, renders cheaper, ages better, and looks like a show instead of a tech demo.</p></div>
+    <div class="card"><span class="k">Commercial core</span><h3>Own the voice</h3><p class="small">Vendor TTS costs $1.80 per 25-min episode. At Kenyan ARPU that is fatal. A fine-tuned model on 45 minutes of real actor audio costs cents — it's the business model, not a nice-to-have.</p></div>
+  </div>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <div class="sec-head"><span class="num">02 / the cast</span><h2>Comedy is friction. Give each host a drive and a flaw.</h2></div>
+  <p class="muted" style="max-width:60ch">“Let them talk freely” produces sludge. Two opposing needs on any topic produce an argument for free. This table is the characters, the casting brief, and the writers' room all at once.</p>
+  <div class="cast" style="margin-top:28px">
+    <div class="who" style="--c:var(--amber)">
+      <h3>Zawadi Mwangi</h3><span class="role">27 · producer</span>
+      <dl>
+        <dt>Drive</dt><dd>To be correct — and prepared</dd>
+        <dt>Flaw</dt><dd>Can't tell “right” from “interesting”</dd>
+        <dt>Voice</dt><dd>Precise English that collapses into deep Sheng when flustered</dd>
+      </dl>
+      <p class="line">“Nimesoma hadi three a.m. nika-confirm. So, tumemaliza. Tutanane next week.”</p>
+    </div>
+    <div class="who" style="--c:var(--pink)">
+      <h3>Kim Karanja</h3><span class="role">34 · ex-radio</span>
+      <dl>
+        <dt>Drive</dt><dd>To be respected as a legend</dd>
+        <dt>Flaw</dt><dd>Nostalgia as a personality; London was 3 weeks</dd>
+        <dt>Voice</dt><dd>Broadcast baritone, 2009 slang, borrowed British vowels</dd>
+      </dl>
+      <p class="line">“Before podcast ilikuwa ni mambo ya dot com. I was in London for three weeks. That is basically a degree.”</p>
+    </div>
+    <div class="who" style="--c:var(--teal)">
+      <h3>Shanice Achieng'</h3><span class="role">24 · chaos agent</span>
+      <dl>
+        <dt>Drive</dt><dd>To leave</dd>
+        <dt>Flaw</dt><dd>Honest past the point of helpful</dd>
+        <dt>Voice</dt><dd>Fast, clipped Gen-Z Sheng; hard consonants</dd>
+      </dl>
+      <p class="line">“Zawadi, nobody is arguing with you, we're just not listening.”</p>
+    </div>
+    <div class="who" style="--c:#8f7bff">
+      <h3>Dmitri Volkov</h3><span class="role">31 · outsider</span>
+      <dl>
+        <dt>Drive</dt><dd>To belong</dd>
+        <dt>Flaw</dt><dd>Says the true thing at the worst moment</dd>
+        <dt>Voice</dt><dd>Flat Russian cadence over perfect Sheng, deadpan</dd>
+      </dl>
+      <p class="line">“Mtu ananiambia ‘sasa’, mimi najibu ‘sasa’ — nobody said anything!”</p>
+    </div>
+  </div>
+  <div class="cards c2" style="margin-top:16px">
+    <div class="card"><span class="k">Signature move · running joke</span><h3>One move each, reusable forever</h3><p class="small">Zawadi cites a source nobody asked for. Kim references 2009. Shanice threatens to leave and never leaves. Dmitri compares it to Russia and accidentally lands the punchline. Running jokes are the cheapest laughter you will ever buy.</p></div>
+    <div class="card"><span class="k">Accent policy</span><h3>Motivated, never mocked</h3><p class="small">Accents belong to characters, not to nationalities-as-jokes. Cast a real accent from a real performer (Dmitri is Russian-Kenyan, not a Russian impression) — funnier, safer, and defensible under Kenya's 2025 media code on harmful stereotypes.</p></div>
+  </div>
+</div></section>
+
+<section id="listen"><div class="wrap">
+  <div class="sec-head"><span class="num">03 / the table read</span><h2>Episode 1 — “Sasa”: one word, three meanings, zero clarity.</h2></div>
+  <div class="twocol">
+    <div class="script" id="script">
+      <div class="ln"><span class="sp" style="color:var(--amber)">Zawadi</span>Karibuni Comedy Hall. Episode one. Leo tunaanza na fact moja: nani alijua kwamba neno <span class="sw">“sasa”</span> inaweza kumaanisha hello, what's up, na goodbye, wote kwa sentence moja? Nimesoma hadi three a.m. nika-confirm. So, tumemaliza. Tutanane next week.</div>
+      <div class="ln"><span class="sp" style="color:var(--pink)">Kim</span>Aaah, stop. Stop. Zawadi, wewe ni producer ama ni librarian? <span class="sw">Sasa…</span> you see? I just used it. Three times. That is craft. Sikilizeni, mimi nilikuwa radio before podcast ilikuwa mambo ya dot com.</div>
+      <div class="ln"><span class="sp" style="color:var(--teal)">Shanice</span>Kim, babe, nobody understands your references. Ni kama wewe umetoka two thousand and nine. Na unajifanya umeenda London. Ulikuwa huko wiki tatu.</div>
+      <div class="ln"><span class="sp" style="color:var(--pink)">Kim</span>Three weeks is a long time! I learned things. I learned how to queue.</div>
+      <div class="ln"><span class="sp" style="color:#8f7bff">Dmitri</span>In Russia we say, the guest who arrives late is the guest who brings the plot. In Kenya I learned, the matatu that arrives late still charges you full fare. Ndio hivyo. Lakini <span class="sw">“sasa”</span> — hii ndio shida yangu. Mtu ananiambia “sasa”, mimi najibu “sasa”, na tunamaliza conversation yote. Nobody said anything! This is why I love this country. You can say one word, everyone understands, and nobody knows what it means. In Russia we need four hours and a lawyer.</div>
+      <div class="ln"><span class="sp" style="color:var(--teal)">Shanice</span>That is the whole point, Dima. “Sasa” is not a question. Ni vibe. Una-answer na “sasa”, na mna-separate. Efficient. Like a WhatsApp K.</div>
+      <div class="ln"><span class="sp" style="color:var(--amber)">Zawadi</span>Actually, linguists call that a phatic expression. It is about confirming that the relationship exists, not exchanging information. So technically…</div>
+      <div class="ln"><span class="sp" style="color:var(--pink)">Kim</span>Technically, wewe ni mtu wa kufunika jokes na Wikipedia.</div>
+      <div class="ln"><span class="sp" style="color:var(--teal)">Shanice</span>Zawadi, nobody is arguing with you, we are just not listening.</div>
+      <div class="ln"><span class="sp" style="color:var(--amber)">Zawadi</span>Sawa. Fine. Lakini niko right. Fact confirmed, feelings destroyed, mmechoma producer wenu live. Next week: kwa nini watu husema “aki” kabla ya kila kitu. Nime-research. Kwaheri. And that is a wrap.</div>
+    </div>
+    <div>
+      <div class="card">
+        <span class="k">What to notice</span>
+        <h3>This was generated line by line</h3>
+        <p class="small">Each host's turn is a separate audio file (`pilot/lines/`), so a single bad joke can be rewritten and re-rendered in about four seconds without touching the other nine lines. That is the whole editing model: <b>line-level retakes, not episode-level regeneration.</b></p>
+        <p class="small muted">Total cost of this table read: a few cents of TTS. Total time: under a minute, including stitching and loudness normalisation.</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <span class="k">The honest test</span>
+        <h3>Can you tell who's speaking with your eyes closed?</h3>
+        <p class="small">If not, no lip-sync will save the show. Vendor voices get you ~70% of the way; the last 30% — Sheng rhythm, laughter, overlap, the way a Nairobi 24-year-old clips her consonants — is why you record four actors and fine-tune.</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <span class="k">Format engine</span>
+        <h3>“Fact or Nonsense”</h3>
+        <p class="small"><b>Beats:</b> claim → pushback → fake expertise → the outsider proves it's real → the argument about the argument → button. Five beats, any topic, no punchlines required from the model.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="room"><div class="wrap">
+  <div class="sec-head"><span class="num">04 / the room</span><h2>One set. Thirty plates. Never re-generated.</h2></div>
+  <div class="twocol">
+    <div>
+      <figure><img src="assets/01-cast-studio.jpg" alt="Wide shot of the Comedy Hall studio"><figcaption>The master wide — used for stings, cold opens and the moment someone says something unforgivable. Generated once, reused for a whole season.</figcaption></figure>
+      <div class="cards c2" style="margin-top:16px">
+        <div class="card"><span class="k">Shot bank</span><h3>30–50 plates</h3><p class="small">Per host: frontal close-up, 3/4, laugh, listen, sip, phone-check. Per scene: two-shot L, two-shot R, wide, insert (mug, notebook, mic). That's the entire visual grammar of a talk show.</p></div>
+        <div class="card"><span class="k">Camera grammar</span><h3>Auto-cut every 4–7 s</h3><p class="small">Comedy needs 150–350 cuts in 25 minutes. You don't hand-edit that; you define rules (speaker → reaction → insert → wide) and let the assembler do it.</p></div>
+      </div>
+    </div>
+    <div>
+      <figure><img src="assets/03-bts-greenroom.jpg" alt="Behind the scenes green room"><figcaption><b>The BTS asset is its own show.</b> Green room, “how we made this”, bloopers, alt takes — 3–8 minutes, separately scripted and edited. It doubles as the AI-disclosure surface and as a second piece of content per episode.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="lipsync"><div class="wrap">
+  <div class="sec-head"><span class="num">05 / the hard part</span><h2>Only one mouth moves at a time. Design around it.</h2></div>
+  <div class="twocol">
+    <figure><img src="assets/02-lipsync-closeup.jpg" alt="Close-up of a host mid-sentence"><figcaption>Hero close-up: the only shot that earns the expensive lip-sync model. Teeth, tongue, jaw, micro-expression — this is the frame that has to be perfect, and it's the frame you cut to on the punchline.</figcaption></figure>
+    <div>
+      <div class="card" style="border-left:3px solid var(--teal)">
+        <span class="k">Works today</span>
+        <h3>One frontal face + one audio track</h3>
+        <p class="small">Clean, well-lit, frontal close-ups re-voiced to a track are genuinely usable. Billed per second processed: Kling-class ~$0.014/s, mid models ~$0.07/s, premium ~$0.12/s.</p>
+      </div>
+      <div class="card" style="margin-top:12px;border-left:3px solid var(--pink)">
+        <span class="k">Doesn't work yet</span>
+        <h3>Four people reacting in one shot</h3>
+        <p class="small">Lip-sync models animate <i>a</i> face to <i>a</i> track. They don't invent three listeners blinking, nodding, laughing and interrupting. Group scenes with off-axis faces, mics over mouths and speaker changes are the documented weak spot.</p>
+        <p class="small" style="margin-bottom:0"><b>Fix:</b> cut to the speaker. Everyone else runs from a pre-made reaction loop bank (idle, nod, laugh, recoil). Two-shots are composed so only one mouth is prominent.</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <span class="k">Identity drift</span>
+        <h3>Free generation reinvents your cast</h3>
+        <p class="small" style="margin-bottom:0">Faces, wardrobe and light shift between shots — the single biggest reason AI shows feel wrong. Production rule: <b>no free generation on the critical path.</b> Plates are approved once and locked, like a real set.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pipeline"><div class="wrap">
+  <div class="sec-head"><span class="num">06 / the pipeline</span><h2>Seven steps. Only two of them are expensive.</h2></div>
+  <div class="pipe">
+    <div class="step"><span class="n">01</span><b>Topic</b><span>Curated deck, format card, cast pairing</span></div>
+    <div class="step"><span class="n">02</span><b>Beats</b><span>8–12 outline cards — where humour is won</span></div>
+    <div class="step"><span class="n">03</span><b>Approve</b><span>Human edit. Non-negotiable</span></div>
+    <div class="step"><span class="n">04</span><b>Voices</b><span>Line-level render + retake single lines</span></div>
+    <div class="step cost"><span class="n">05</span><b>Lip-sync</b><span>Close-ups only; tier per angle</span></div>
+    <div class="step cost"><span class="n">06</span><b>Composite</b><span>Shot grammar, captions, room tone</span></div>
+    <div class="step"><span class="n">07</span><b>Exports</b><span>4 cuts, 3 aspects, metered</span></div>
+  </div>
+  <div class="cards c2" style="margin-top:16px">
+    <div class="card"><span class="k">Latency is a design problem</span><h3>Preview first, then queue</h3><p class="small">A 25-minute render is 20–60 minutes of wall clock. Ship a free 60–90 s preview cut so the creator approves before paying for the long render — then push notification + resume, never a spinner. This one decision is also your best conversion mechanic.</p></div>
+    <div class="card"><span class="k">Infrastructure, with your stack</span><h3>Vercel can't render this</h3><p class="small">Functions cap at 300 s (Hobby) / 800 s (Pro) / 1,800 s beta. So: Vercel for app + API, Supabase for Postgres/auth/realtime/queue rows, a long-lived worker for ffmpeg and model calls, and object storage with cheap egress (R2/S3) for the MP4s — not your app bucket.</p></div>
+  </div>
+</div></section>
+
+<section id="money"><div class="wrap">
+  <div class="sec-head"><span class="num">07 / money</span><h2>What an episode actually costs — move the sliders.</h2></div>
+  <p class="muted" style="max-width:62ch">Default rates are December 2026 list prices: voice at $0.08/1k characters, lip-sync at $0.014–$0.12 per processed second, generative video at $0.40/s. Retakes are the number everyone forgets.</p>
+  <div class="calc" style="margin-top:26px">
+    <div>
+      <div class="ctl"><label>Episode length <b><span id="vL">25</span> min</b></label><input type="range" id="L" min="5" max="25" step="1" value="25"></div>
+      <div class="ctl"><label>Visible talking-head coverage <b><span id="vC">40</span>%</b></label><input type="range" id="C" min="10" max="100" step="5" value="40"></div>
+      <div class="ctl"><label>Retake factor <b><span id="vR">1.8</span>×</b></label><input type="range" id="R" min="1" max="3" step="0.1" value="1.8"></div>
+      <div class="ctl"><label>Lip-sync tier</label>
+        <select id="T">
+          <option value="0.014">Budget — Kling-class · $0.014/s</option>
+          <option value="0.075">Mid — lipsync-2-pro class · $0.075/s</option>
+          <option value="0.12">Premium — sync-3 class · $0.12/s</option>
+        </select>
+      </div>
+      <div class="ctl"><label>Voice model</label>
+        <select id="V">
+          <option value="0.08">Vendor TTS · $0.08 / 1k chars</option>
+          <option value="0.004">Own fine-tune · ~$0.004 / 1k chars</option>
+        </select>
+      </div>
+      <p class="note">Assumes ~150 words/min → 22,500 characters per 25-minute episode. Plate amortisation ($0.60) and composite/encode/storage ($0.35) are fixed overheads.</p>
+    </div>
+    <div class="out">
+      <span class="eyebrow">Cost per episode</span>
+      <div class="big" id="total">$20<small id="permin">$0.80 per finished minute</small></div>
+      <table style="margin-top:22px">
+        <tr><th>Line item</th><th class="r">USD</th></tr>
+        <tr><td>Voice</td><td class="r" id="rowV">—</td></tr>
+        <tr><td>Lip-sync (<span id="rowSec">600</span> s)</td><td class="r" id="rowL">—</td></tr>
+        <tr><td>Plates + composite + storage</td><td class="r" id="rowO">—</td></tr>
+        <tr><td>Retake factor</td><td class="r" id="rowR">—</td></tr>
+        <tr><td><b>Total</b></td><td class="r"><b id="rowT">—</b></td></tr>
+        <tr><td>Break-even price at 70% gross margin</td><td class="r" id="rowP">—</td></tr>
+      </table>
+      <div style="margin-top:20px">
+        <div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:6px"><span>This configuration</span><span id="barA">$20</span></div>
+        <div class="bar" style="background:#2a1f38"><i id="fillA" style="width:10%"></i></div>
+        <div class="small muted" style="display:flex;justify-content:space-between;margin:14px 0 6px"><span>Fully generative video (Veo-class)</span><span class="bad" id="barB">$1,080</span></div>
+        <div class="bar" style="background:#2a1f38"><i id="fillB" style="width:100%;background:linear-gradient(90deg,#ff2e6e,#8f1f3f)"></i></div>
+      </div>
+      <p class="note" id="verdict">—</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="exports"><div class="wrap">
+  <div class="sec-head"><span class="num">08 / exports</span><h2>Four cuts, because each one has a different job.</h2></div>
+  <table>
+    <tr><th style="width:16%">Export</th><th style="width:14%">Spec</th><th style="width:34%">Job</th><th>Why it's shaped that way</th></tr>
+    <tr><td><b>Full episode</b></td><td>≤25 min · 16:9<br>720p default</td><td>The show. YouTube, or a private link for a brand client.</td><td>720p default: a 25-min 1080p file is 250–450 MB, and Kenya's PAYG data averages KES 4.65/MB. 1080p is a credit upgrade, not a default.</td></tr>
+    <tr><td><b>Preview cut</b></td><td><b>60–90 s</b> · 16:9 + 9:16<br>watermarked</td><td>Approval — the creator decides whether to pay for the long render.</td><td>Your 4-minute idea is really a <i>review cut</i> for collaborators. As a social teaser, 4 minutes is far too long. Keep both, name them differently.</td></tr>
+    <tr><td><b>Social clips ×3–5</b></td><td>20–45 s · 9:16<br>captions burned in · &lt;60 MB</td><td>TikTok / Reels / Shorts. This is what actually grows the show.</td><td>Auto-proposed from lines the creator marked as funny during the table read, then human-approved. Under 3 min to qualify as a Short; Reels API caps at 15 min.</td></tr>
+    <tr><td><b>BTS</b></td><td>3–8 min · its own script</td><td>Trust, disclosure, and a second piece of content.</td><td>Green room, alt takes, bloopers, character intros. Not a fragment of the main episode — and the natural place to say “this cast is fictional and AI-performed”.</td></tr>
+  </table>
+  <div class="cards c2" style="margin-top:18px">
+    <div class="card"><span class="k">Do not promise</span><h3>“Post everywhere in one tap”</h3><p class="small">TikTok's posting API ties upload duration to the creator's account and posting privileges, Meta's Reels API has its own limits and review, and YouTube needs disclosure for realistic synthetic content. <b>Ship clean MP4s first.</b> A download that always works beats a publish button that sometimes doesn't.</p></div>
+    <div class="card"><span class="k">Do not promise</span><h3>“Make money on YouTube”</h3><p class="small">Kenyan monetisation needs 1,000 subs + 4,000 watch hours (rising to 8,000 for new channels from Feb 2027), or 10–20M Shorts views. Market the show and the clips. Revenue comes from brands, events and M-Pesa long before AdSense.</p></div>
+  </div>
+  <div class="cards c2" style="margin-top:26px;align-items:center">
+    <figure class="tall" style="max-width:300px;margin:0 auto">
+      <video src="assets/comedy-hall-vertical-clip.mp4" poster="assets/04-social-vertical.jpg" controls playsinline preload="none" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block"></video>
+      <figcaption class="small">A real 46-second 9:16 MP4 export, built from the pilot audio and one still — the pipeline smoke test, not a quality claim.</figcaption>
+    </figure>
+    <div>
+      <div class="card"><span class="k">Shape of a vertical clip</span><h3>One joke, one face, burned captions</h3><p class="small">Open on the speaker mid-sentence (never on a logo), cut to the listener's reaction within 4 seconds, put the punchline line as a caption because most people watch muted, end on the button, no outro.</p></div>
+      <div class="card" style="margin-top:14px"><span class="k">Why clips matter more than the episode</span><h3>Discovery is vertical; the show is horizontal</h3><p class="small">The 25-minute episode is what the creator is proud of. The 30-second clip is what makes anyone find it. Treat clip generation as a first-class feature with its own UI and its own “mark this line” gesture during the table read — not as a post-processing afterthought.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="phone"><div class="wrap">
+  <div class="sec-head"><span class="num">09 / on the phone</span><h2>The daily flow is six taps and one decision.</h2></div>
+  <div class="phonewrap">
+    <div>
+      <div class="phone"><div class="screen" id="screen">
+        <div class="top"><span>COMEDY HALL</span><span>EP 04</span></div>
+        <div id="screens"></div>
+      </div></div>
+      <div class="tabs" style="justify-content:center;margin-top:18px">
+        <button class="tab on" data-s="0">Topic</button>
+        <button class="tab" data-s="1">Beats</button>
+        <button class="tab" data-s="2">Table read</button>
+        <button class="tab" data-s="3">Render</button>
+      </div>
+    </div>
+    <div>
+      <div class="card"><span class="k">The one decision that matters</span><h3>Approve before you pay</h3><p class="small">Everything up to and including the table read is nearly free. The moment you commit to lip-sync and compositing, money starts moving. So the product's central interaction is: <b>listen → laugh → then spend.</b> Every competitor puts the render button first. Put the play button first.</p></div>
+      <div class="card" style="margin-top:14px"><span class="k">Daily habit</span><h3>Same cast, new topic, every morning</h3><p class="small">A topic deck that refreshes, a 5-minute outline, a 2-minute listen, a 40-minute background render, and three clips ready by lunch. That's a show a solo creator can actually sustain — which is the real reason they'd pay monthly.</p></div>
+      <div class="card" style="margin-top:14px"><span class="k">Payments</span><h3>M-Pesa or nothing</h3><p class="small">54M mobile-money wallets, 101% penetration, M-Pesa at ~89% share. Card-only checkout will kill conversion. STK push for credits, and never let a failed render silently eat a credit.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <div class="sec-head"><span class="num">10 / what breaks</span><h2>The failure modes, ranked by how dead they leave you.</h2></div>
+  <div class="risk">
+    <div class="r"><h3>It isn't funny</h3><p>LLMs produce joke-shaped sentences, not jokes. The most likely reason this product fails.</p><span class="fix">Fix: a paid Kenyan writers' room producing beats; the model assembles and extends, humans land the punchline. Test on audio only.</span></div>
+    <div class="r"><h3>Sheng sounds fake</h3><p>Vendor TTS reads Swahili words correctly and Nairobi rhythm wrongly. Listeners hear it in four seconds.</p><span class="fix">Fix: record four actors, fine-tune four voices, keep a reviewed lexicon with dated slang, and let writers fix pronunciation per line.</span></div>
+    <div class="r"><h3>Unit economics</h3><p>Vendor voice alone is $1.80 per 25-minute episode. Unlimited plans at KES 1,500/month lose money on your best users.</p><span class="fix">Fix: own the voice model, meter render minutes, price lip-sync per angle. Cost per approved minute must stay under 40% of price.</span></div>
+    <div class="r"><h3>Vendor churn</h3><p>Veo 3 was shut down on the Gemini API in June 2026 and 3.1 pulled in October. Roadmaps are not contracts.</p><span class="fix">Fix: audio-first architecture, a locked shot bank, and at least two lip-sync providers behind one interface.</span></div>
+    <div class="r"><h3>Identity drift</h3><p>Faces and wardrobe change between shots; the show stops feeling like a show.</p><span class="fix">Fix: approved plates only, character reference sheets, no free generation on the critical path.</span></div>
+    <div class="r"><h3>Legal &amp; trust</h3><p>Voice is biometric data under Kenya's DPA 2019; the 2025 media code covers AI disclosure, stereotypes and likeness consent.</p><span class="fix">Fix: written buyouts, fictional-cast disclosure in metadata and BTS, verified-vs-invented tagging on factual topics, human review before export, Kenyan counsel before launch.</span></div>
+  </div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <div class="sec-head"><span class="num">11 / the plan</span><h2>Eight weeks to a pilot that can be judged.</h2></div>
+  <div class="road">
+    <div class="ph"><span class="w">Week 1</span><h3>Paper</h3><ul><li>Cast bible</li><li>10 formats</li><li>Topic deck</li><li>4 actor auditions</li></ul></div>
+    <div class="ph"><span class="w">Weeks 2–3</span><h3>Voices</h3><ul><li>Record 4 × 45 min</li><li>Consent + buyout</li><li>Fine-tune 4 models</li><li>Nairobi listening panel</li></ul></div>
+    <div class="ph"><span class="w">Weeks 4–6</span><h3>Show</h3><ul><li>30-plate shot bank</li><li>Line-level table read</li><li>Episode 1 end-to-end</li><li>Clips + BTS</li></ul></div>
+    <div class="ph" style="border-color:rgba(255,176,32,.35)"><span class="w">Weeks 7–8</span><h3>Proof</h3><ul><li>M-Pesa credits</li><li>5 creators, 2 weeks</li><li>Measure time, retakes, forwards</li><li>Decide: company or show?</li></ul></div>
+  </div>
+  <div class="cards c3" style="margin-top:16px">
+    <div class="card"><span class="k">Metric 1</span><h3>&lt; 20 min</h3><p class="small">Median time from opening the app to a finished episode. If it's an hour, it's a tool for professionals. If it's 20 minutes, it's a habit.</p></div>
+    <div class="card"><span class="k">Metric 2</span><h3>&lt; 2 retakes</h3><p class="small">Per approved minute. Above this, your cost model and your patience both break.</p></div>
+    <div class="card"><span class="k">Metric 3</span><h3>Forward rate</h3><p class="small">Did they send a clip to a friend unprompted? This is the only honest comedy metric, and the only one that predicts growth.</p></div>
+  </div>
+</div></section>
+
+<section style="border-top:0;padding-bottom:20px"><div class="wrap">
+  <p class="quote">Build the voices and the writers first. <em>Prove people laugh.</em> Then give them faces.</p>
+  <p class="muted small" style="text-align:center;margin-top:22px;max-width:60ch;margin-left:auto;margin-right:auto">Worst case in that order: you own a hit comedy show. Worst case in the other order: you own an expensive demo.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="filenote" style="margin-bottom:24px">
+    <b>What's in this repo</b><br>
+    <span class="small muted">
+      <code>docs/COMEDY_HALL.md</code> — the full reasoning, economics, risk register and 8-week plan · 
+      <code>concept/index.html</code> — this page · 
+      <code>concept/assets/pilot-ep1.mp3</code> — the 2:24 pilot · 
+      <code>pilot/lines/*.mp3</code> — the ten individual takes · 
+      <code>concept/assets/comedy-hall-vertical-clip.mp4</code> — a 46-second 9:16 export made from the same audio, as a pipeline smoke test.
+    </span>
+  </div>
+  <p class="small muted" style="margin-bottom:8px">All four cast images and the vertical still are AI-generated concept art, made to show the visual ceiling — not a recommendation to chase photorealism. The voices are synthetic. The characters are fictional. The dialogue in the pilot was written for this concept.</p>
+  <p class="small muted">Figures are December 2026 list prices from public rate cards and are for reasoning, not quotations. KES at ~130/USD.</p>
+</div></footer>
+
+<script>
+(function(){
+  // ---- audio ----
+  var a=document.getElementById('audio'), btn=document.getElementById('play'),
+      fill=document.getElementById('fill'), time=document.getElementById('time');
+  function fmt(s){s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+  btn.addEventListener('click',function(){
+    if(a.paused){a.play();btn.textContent='❚❚';}else{a.pause();btn.textContent='▶';}
+  });
+  a.addEventListener('timeupdate',function(){
+    fill.style.width=(a.currentTime/(a.duration||144))*100+'%';
+    time.textContent=fmt(a.currentTime)+' / '+fmt(a.duration||144);
+  });
+  a.addEventListener('ended',function(){btn.textContent='▶';});
+  a.addEventListener('loadedmetadata',function(){time.textContent='0:00 / '+fmt(a.duration);});
+
+  // ---- calculator ----
+  var L=document.getElementById('L'),C=document.getElementById('C'),R=document.getElementById('R'),
+      T=document.getElementById('T'),V=document.getElementById('V');
+  function money(n){return '$'+(n<10?n.toFixed(2):Math.round(n).toLocaleString('en-US'));}
+  function calc(){
+    var len=+L.value, cov=+C.value/100, ret=+R.value, tier=+T.value, vr=+V.value;
+    document.getElementById('vL').textContent=len;
+    document.getElementById('vC').textContent=Math.round(cov*100);
+    document.getElementById('vR').textContent=ret.toFixed(1);
+    var chars=len*150*6;
+    var voice=chars/1000*vr;
+    var secs=len*60*cov;
+    var lip=secs*tier;
+    var overhead=0.95;
+    var subtotal=(voice+lip)*ret+overhead;
+    var perMin=subtotal/len;
+    var fullgen=len*60*0.40*ret;
+    document.getElementById('total').innerHTML=money(subtotal)+'<small>'+money(perMin)+' per finished minute</small>';
+    document.getElementById('rowV').textContent=money(voice*ret);
+    document.getElementById('rowL').textContent=money(lip*ret);
+    document.getElementById('rowSec').textContent=Math.round(secs).toLocaleString('en-US');
+    document.getElementById('rowO').textContent=money(overhead);
+    document.getElementById('rowR').textContent=ret.toFixed(1)+'×';
+    document.getElementById('rowT').textContent=money(subtotal);
+    var price=subtotal/0.30;
+    document.getElementById('rowP').textContent=money(price)+'  ·  KES '+Math.round(price*130).toLocaleString('en-US');
+    document.getElementById('barA').textContent=money(subtotal);
+    document.getElementById('barB').textContent=money(fullgen);
+    var pct=Math.max(2,Math.min(100,subtotal/fullgen*100));
+    document.getElementById('fillA').style.width=pct+'%';
+    var verdict='Verdict: ';
+    if(perMin>1.5) verdict+='premium pricing territory — bill these minutes at a 3× credit rate or lose money.';
+    else if(perMin>0.6) verdict+='workable, but only with metered render credits. Monthly “unlimited” plans will not survive this.';
+    else verdict+='this is sustainable at Kenyan consumer prices — which is exactly what owning the voice model and reusing plates buys you.';
+    verdict+=' Fully generative video would cost '+money(fullgen)+' for the same episode.';
+    document.getElementById('verdict').textContent=verdict;
+  }
+  [L,C,R].forEach(function(el){el.addEventListener('input',calc);});
+  [T,V].forEach(function(el){el.addEventListener('change',calc);});
+  calc();
+
+  // ---- phone screens ----
+  var screens=[
+    '<h4>What are we arguing about?</h4><div class="sub">Tuesday · 07:12 · 42 topics left this month</div>'+
+      '<div class="chip sel"><b>Matatu economics</b><span>Ridiculous debate · Zawadi vs Shanice</span></div>'+
+      '<div class="chip"><b>Why we say “aki” before everything</b><span>Fact or nonsense · all four</span></div>'+
+      '<div class="chip"><b>The five-second rule</b><span>Dmitri defends it. Alone.</span></div>'+
+      '<div class="chip"><b>Advice nobody should take</b><span>Kim’s love advice</span></div>'+
+      '<div class="cta">Build the beats →</div>',
+    '<h4>Eight beats. Two minutes.</h4><div class="sub">Drag to reorder · tap to rewrite · “re-roll” costs nothing</div>'+
+      '<div class="chip"><b>1 · The claim</b><span>Matatus are the most efficient transport in Africa</span></div>'+
+      '<div class="chip"><b>2 · Pushback</b><span>Shanice has been on one matatu her whole life</span></div>'+
+      '<div class="chip"><b>3 · Fake expertise</b><span>Kim cites “a study” from 2009</span></div>'+
+      '<div class="chip sel"><b>4 · The turn</b><span>Dmitri produces an actual number</span></div>'+
+      '<div class="chip"><b>5 · The button</b><span>Zawadi was right. Nobody acknowledges it.</span></div>'+
+      '<div class="cta">Generate the table read →</div>',
+    '<h4>Listen before you spend.</h4><div class="sub">Tap any line to rewrite · re-render in ~4 s</div>'+
+      '<div class="chip"><b>▸ Zawadi</b><span>“Nimesoma hadi three a.m. nika-confirm…”</span></div>'+
+      '<div class="chip"><b>▸ Shanice</b><span>“Kim, babe, nobody understands…”</span></div>'+
+      '<div class="chip sel"><b>▸ Dmitri ★</b><span>Marked as funny → goes to the clip engine</span></div>'+
+      '<div class="chip"><b>▸ Kim</b><span>“Three weeks is a long time!”</span></div>'+
+      '<div class="cta">Approve · 0:00 · cost so far $0.02</div>',
+    '<h4>Rendering.</h4><div class="sub">Section 3 of 5 · close-ups only · 720p</div>'+
+      '<div class="prog"><i></i></div><div class="sub" style="margin:6px 0 14px">≈ 18 min left · we’ll notify you</div>'+
+      '<div class="chip"><b>Full episode</b><span>24:10 · 16:9 · 168 MB · ready</span></div>'+
+      '<div class="chip sel"><b>3 social clips</b><span>9:16 · captions · 22 MB each</span></div>'+
+      '<div class="chip"><b>BTS cut</b><span>4:32 · green room + bloopers</span></div>'+
+      '<div class="cta">Export · 4 credits left</div>'
+  ];
+  var holder=document.getElementById('screens');
+  holder.innerHTML=screens[0];
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');
+      holder.innerHTML=screens[+t.dataset.s];
+    });
+  });
+})();
+</script>
+</body>
+</html>
