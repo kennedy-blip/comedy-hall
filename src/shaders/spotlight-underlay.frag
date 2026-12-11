@@ -65,7 +65,7 @@ void main() {
     float along = dot(rel, d);
     float across = abs(dot(rel, vec2(-d.y, d.x)));
     float width = 0.035 + along * 0.22;
-    float beam = smoothstep(width, 0.0, across) * smoothstep(0.0, 0.2, along) * smoothstep(1.5, 0.2, along);
+    float beam = (1.0 - smoothstep(0.0, width, across)) * smoothstep(0.0, 0.2, along) * (1.0 - smoothstep(0.2, 1.5, along));
     float flicker = 0.85 + 0.15 * noise(vec2(uTime * 0.9, float(b) * 12.0));
     col += beamCol * beam * flicker * (0.12 + uRms * 0.34) * uIntensity;
   }
@@ -77,12 +77,12 @@ void main() {
   // specular bloom from the pointer / gyro
   vec2 gp = uPointer * uRes;
   float gd = length(gl_FragCoord.xy - gp) / max(uRes.x, uRes.y);
-  col += hue2rgb(fract(uHue + 0.04)) * smoothstep(0.34, 0.0, gd) * 0.05;
+  col += hue2rgb(fract(uHue + 0.04)) * (1.0 - smoothstep(0.0, 0.34, gd)) * 0.05;
 
   // vignette, then a soft top glow where the stage is
-  float vig = smoothstep(1.25, 0.25, length(uv - vec2(0.5, 0.55)));
+  float vig = 1.0 - smoothstep(0.25, 1.25, length(uv - vec2(0.5, 0.55)));
   col *= mix(0.55, 1.0, vig);
-  col += vec3(1.0, 0.86, 0.7) * smoothstep(0.16, 0.0, abs(uv.x - 0.5) * 0.9 + 0.02) * smoothstep(0.02, 0.2, uv.y) * 0.02;
+  col += vec3(1.0, 0.86, 0.7) * (1.0 - smoothstep(0.0, 0.16, abs(uv.x - 0.5) * 0.9 + 0.02)) * smoothstep(0.02, 0.2, uv.y) * 0.02;
 
   fragColor = vec4(col, 1.0);
 }

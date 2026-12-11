@@ -102,8 +102,10 @@
   .rbac-badge strong { font-size: 9px; letter-spacing: 0.12em; }
   .hub { color: var(--accent-2); }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1180px) {
     .hide-sm { display: none; }
+  }
+  @media (max-width: 900px) {
     .chrome-bar { gap: 7px; padding: 8px 10px; }
     .build, .night-date { display: none; }
     .seg button { padding: 0 7px; font-size: 10px; }

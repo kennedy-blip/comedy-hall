@@ -26,24 +26,24 @@ void main() {
 
   // ribbon: glow around the envelope curve
   float d = abs(uv.y - y) * (uRes.y / uRes.x) * 1.4;
-  float glow = smoothstep(0.16, 0.0, d);
-  float core = smoothstep(0.035, 0.0, d);
+  float glow = 1.0 - smoothstep(0.0, 0.16, d);
+  float core = 1.0 - smoothstep(0.0, 0.035, d);
 
   // ghost trail below the curve fills the room with light
-  float fill = smoothstep(y, 0.0, uv.y) * 0.10;
+  float fill = (1.0 - smoothstep(0.0, max(y, 0.001), uv.y)) * 0.10;
 
   vec3 col = mix(violet, cool, uv.y);
   col = mix(col, warm, smoothstep(0.55, 0.95, v) * 0.85);
 
   // threshold line
   float ty = 0.12 + uThreshold * 0.72;
-  float thrLine = smoothstep(0.004, 0.0, abs(uv.y - ty)) * 0.5;
+  float thrLine = (1.0 - smoothstep(0.0, 0.004, abs(uv.y - ty))) * 0.5;
 
   float flares = 0.0;
   for (int i = 0; i < 8; i++) {
     if (i >= uEventCount) break;
     vec4 e = uEvents[i];
-    float inSpan = smoothstep(e.x, e.x + 0.008, x) * smoothstep(e.y, e.y - 0.008, x);
+    float inSpan = smoothstep(e.x, e.x + 0.008, x) * (1.0 - smoothstep(e.y - 0.008, e.y, x));
     float pulse = 0.6 + 0.4 * sin(uTime * 3.1 + float(i));
     flares += inSpan * pulse * e.z;
   }

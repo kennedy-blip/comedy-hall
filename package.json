@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0-build.59",
   "type": "module",
-  "description": "LAUGH-LOOM — comedy hall / open-mic night platform. Showtime-first, 0.0% TypeScript.",
+  "description": "LAUGH-LOOM \u2014 comedy hall / open-mic night platform. Showtime-first, 0.0% TypeScript.",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
@@ -16,12 +16,14 @@
     "prebuild": "node scripts/gen-manifest.mjs && node scripts/guard-no-ts.mjs && node scripts/make-bootstrap-apk.mjs",
     "sync:fixture": "node -e \"const fs=require('fs');fs.copyFileSync('python_laugh/tests/fixtures/crowdA.json','src/lib/data/crowdFixture.json');fs.copyFileSync('python_laugh/tests/golden_vectors.json','src/lib/data/goldenVectors.json')\"",
     "smoke": "vite build --config vite.harness.config.js >/dev/null && node scripts/smoke.mjs",
-    "verify": "node scripts/guard-no-ts.mjs && python3 python_laugh/run_tests.py && node scripts/check-golden.mjs && node scripts/check-packs.mjs && npm run build && npm run smoke",
+    "verify": "node scripts/guard-no-ts.mjs && python3 python_laugh/run_tests.py && node scripts/check-golden.mjs && node scripts/check-packs.mjs && node scripts/check-shaders.mjs && npm run build && npm run smoke",
     "parity:snapshot": "python3 python_laugh/tests/build_parity.py",
-    "test:py": "python3 python_laugh/run_tests.py"
+    "test:py": "python3 python_laugh/run_tests.py",
+    "check:shaders": "node scripts/check-shaders.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.2.4",
+    "@shaderfrog/glsl-parser": "^7.0.1",
     "@sveltejs/vite-plugin-svelte": "^4.0.4",
     "jsdom": "^31.2.0",
     "svelte": "^5.20.0",

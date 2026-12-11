@@ -33,7 +33,11 @@
     }
     if (!usingWebgl) {
       requestAnimationFrame(() => {
-        fallback = canvas?.getContext('2d') || null;
+        try {
+          fallback = canvas?.getContext('2d') || null;
+        } catch {
+          fallback = null;
+        }
         draw2d();
       });
     }

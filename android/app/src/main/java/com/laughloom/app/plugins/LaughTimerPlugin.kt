@@ -34,7 +34,12 @@ class LaughTimerPlugin : Plugin() {
 
     override fun load() {
         super.load()
-        emitZone(this)
+        zoneSink = { zone, elapsed ->
+            val payload = JSObject()
+            payload.put("zone", zone)
+            payload.put("elapsedMillis", elapsed)
+            notifyListeners("lightZone", payload)
+        }
     }
 
     @PluginMethod
@@ -78,17 +83,8 @@ class LaughTimerPlugin : Plugin() {
     }
 
     companion object {
-        /** Wired by [LightService] so zone boundaries reach the web layer. */
+        /** Wired in [load] so zone boundaries from [LightService] reach the web layer. */
         var zoneSink: ((String, Long) -> Unit)? = null
-
-        fun emitZone(plugin: LaughTimerPlugin) {
-            zoneSink = { zone, elapsed ->
-                val payload = JSObject()
-                payload.put("zone", zone)
-                payload.put("elapsedMillis", elapsed)
-                plugin.notifyListeners("lightZone", payload)
-            }
-        }
     }
 }
 

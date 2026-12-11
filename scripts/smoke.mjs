@@ -133,7 +133,19 @@ const deskBtn = [...doc.querySelectorAll('.phone .chrome-bar button')].find((b) 
 deskBtn?.click();
 await wait(200);
 
-// 8. Admin inspector parity board
+// 8. Download Hub — dynamic fallback, never 404
+doc.querySelector('[aria-label="Download Hub"]')?.click();
+await wait(300);
+const dlBtn = [...doc.querySelectorAll('.drawer button')].find((b) => /Verify download path/.test(b.textContent));
+dlBtn?.click();
+await wait(700);
+const dlText = doc.querySelector('.drawer')?.textContent || '';
+step('download hub opens', /NEVER 404/.test(dlText));
+step('download path verified or synthesized', /synthesized|checksum|Bootstrap Package/i.test(dlText));
+doc.querySelector('.close-x')?.click();
+await wait(150);
+
+// 9. Admin inspector parity board
 doc.querySelector('[aria-label="Admin Inspector"]')?.click();
 await wait(700);
 const drawerText = doc.querySelector('.drawer')?.textContent || '';

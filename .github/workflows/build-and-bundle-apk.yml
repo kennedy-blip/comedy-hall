@@ -42,6 +42,9 @@ jobs:
       - name: Share-pack round-trip
         run: node scripts/check-packs.mjs
 
+      - name: GLSL sources parse
+        run: node scripts/check-shaders.mjs
+
       - name: Vercel-compatible production build
         run: npm run build
 
@@ -123,7 +126,7 @@ jobs:
   deploy:
     name: Deploy to Vercel (optional)
     needs: verify
-    if: github.ref == 'refs/heads/main' && env.VERCEL_TOKEN != ''
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -133,4 +136,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: vercel deploy --prod
-        run: npx vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "No VERCEL_TOKEN secret configured — skipping deploy."
+            exit 0
+          fi
+          npx vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"
