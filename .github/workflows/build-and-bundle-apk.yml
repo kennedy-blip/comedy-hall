@@ -183,7 +183,7 @@ jobs:
               --title "LAUGH-LOOM ${TAG#v}" \
               --notes "Native release APK built by CI from ${GITHUB_SHA::7}. Assets: laughloom-release-apk (installable Capacitor build with both Kotlin plugins), SHA256SUMS.txt, and the bootstrap package served by the Download Hub. The web app runs fully offline and is deployed from main."
           fi
-          gh release view "$RELEASE_TAG" --json url --jq '.url' >> "$GITHUB_STEP_SUMMARY"
+          gh release view "$TAG" --json url --jq '.url' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Attach APK + checksums
         env:
