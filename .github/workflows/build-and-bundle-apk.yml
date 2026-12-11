@@ -23,7 +23,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
@@ -58,14 +58,14 @@ jobs:
         run: npm run smoke
 
       - name: Upload web build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: laughloom-web
           path: dist
           retention-days: 14
 
       - name: Upload bootstrap APK + release manifest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: laughloom-bootstrap
           path: |
@@ -135,7 +135,7 @@ jobs:
           ls -la artifacts
 
       - name: Upload native APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: laughloom-release-apk
           path: artifacts/*.apk
