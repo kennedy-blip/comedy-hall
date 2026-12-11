@@ -1,0 +1,236 @@
+{
+  "version": "1.0.0-build.59",
+  "generatedBy": "python_laugh/tests/build_golden.py",
+  "laugh": {
+    "fixture": "tests/fixtures/crowdA.json",
+    "hopMs": 25.0,
+    "windowMs": 50.0,
+    "expected": {
+      "events": [
+        [
+          150.0,
+          700.0
+        ],
+        [
+          2600.0,
+          3400.0
+        ],
+        [
+          9000.0,
+          9500.0
+        ]
+      ],
+      "lpm": 14.4,
+      "peak": -12.4,
+      "peakTolerance": 0.1,
+      "threshold": -40.0
+    }
+  },
+  "seatsight": {
+    "venue": {
+      "name": "The Laugh Loft",
+      "stage": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rows": [
+        {
+          "row": 1,
+          "frontEdge": 1.2,
+          "pitch": 0.9,
+          "riser": 0.15,
+          "xs": [
+            -1.25,
+            -0.75,
+            -0.25,
+            0.25,
+            0.75,
+            1.25
+          ]
+        },
+        {
+          "row": 2,
+          "frontEdge": 2.1,
+          "pitch": 0.9,
+          "riser": 0.15,
+          "xs": [
+            -1.25,
+            -0.75,
+            -0.25,
+            0.25,
+            0.75,
+            1.25
+          ]
+        },
+        {
+          "row": 3,
+          "frontEdge": 3.0,
+          "pitch": 0.9,
+          "riser": 0.15,
+          "xs": [
+            -1.25,
+            -0.75,
+            -0.25,
+            0.25,
+            0.75,
+            1.25
+          ]
+        },
+        {
+          "row": 4,
+          "frontEdge": 3.9,
+          "pitch": 0.9,
+          "riser": 0.15,
+          "xs": [
+            -1.25,
+            -0.75,
+            -0.25,
+            0.25,
+            0.75,
+            1.25
+          ]
+        },
+        {
+          "row": 5,
+          "frontEdge": 4.8,
+          "pitch": 0.9,
+          "riser": 0.15,
+          "xs": [
+            -1.25,
+            -0.75,
+            -0.25,
+            0.25,
+            0.75,
+            1.25
+          ]
+        }
+      ]
+    },
+    "expectedScores": {
+      "R1C1": 47.21,
+      "R1C2": 54.58,
+      "R1C3": 60.57,
+      "R1C4": 60.57,
+      "R1C5": 54.58,
+      "R1C6": 47.21,
+      "R2C1": 50.02,
+      "R2C2": 53.68,
+      "R2C3": 55.93,
+      "R2C4": 55.93,
+      "R2C5": 53.68,
+      "R2C6": 50.02,
+      "R3C1": 50.05,
+      "R3C2": 52.06,
+      "R3C3": 53.19,
+      "R3C4": 53.19,
+      "R3C5": 52.06,
+      "R3C6": 50.05,
+      "R4C1": 49.51,
+      "R4C2": 50.75,
+      "R4C3": 51.41,
+      "R4C4": 51.41,
+      "R4C5": 50.75,
+      "R4C6": 49.51,
+      "R5C1": 48.91,
+      "R5C2": 49.74,
+      "R5C3": 50.17,
+      "R5C4": 50.17,
+      "R5C5": 49.74,
+      "R5C6": 48.91
+    },
+    "tolerance": 0.01,
+    "top3": [
+      "R1C3",
+      "R1C4",
+      "R2C3"
+    ],
+    "best4": [
+      "R1C3",
+      "R1C4",
+      "R2C3",
+      "R2C4"
+    ]
+  },
+  "settimer": {
+    "wpm": 130.0,
+    "laughBuffer": 2.5,
+    "bits": [
+      {
+        "title": "Airlines",
+        "words": 156,
+        "laughLines": 4
+      },
+      {
+        "title": "Landlord",
+        "words": 208,
+        "laughLines": 6
+      },
+      {
+        "title": "Closer",
+        "words": 104,
+        "laughLines": 3
+      }
+    ],
+    "expectedBitSeconds": [
+      82.0,
+      111.0,
+      55.5
+    ],
+    "expectedSetSeconds": 248.5,
+    "clock": "4:08.5",
+    "lightSlotSeconds": 300.0,
+    "lightSchedule": {
+      "green": 0.0,
+      "yellow": 210.0,
+      "red": 270.0,
+      "blackout": 300.0
+    },
+    "verdict": {
+      "zone": "yellow",
+      "secondsToRed": 21.5
+    }
+  },
+  "bucketlot": {
+    "venue": "LAUGH LOFT",
+    "date": "2025-01-06",
+    "names": [
+      "Maya Okafor",
+      "Dego Kimani",
+      "Ruth Wanjiku",
+      "Sam Torres",
+      "Leah Mbeki",
+      "Tunde Balogun",
+      "Priya Nair",
+      "Jonah Reed",
+      "Achieng Otieno",
+      "Vik Sandhu"
+    ],
+    "expectedSeed": 3839220761,
+    "expectedOrder": [
+      "Sam Torres",
+      "Jonah Reed",
+      "Tunde Balogun",
+      "Dego Kimani",
+      "Leah Mbeki",
+      "Vik Sandhu",
+      "Priya Nair",
+      "Maya Okafor",
+      "Ruth Wanjiku",
+      "Achieng Otieno"
+    ],
+    "secondDate": "2025-01-07",
+    "expectedSecondSeed": 3822443142,
+    "expectedSecondOrder": [
+      "Ruth Wanjiku",
+      "Leah Mbeki",
+      "Dego Kimani",
+      "Vik Sandhu",
+      "Tunde Balogun",
+      "Maya Okafor",
+      "Priya Nair",
+      "Sam Torres",
+      "Achieng Otieno",
+      "Jonah Reed"
+    ]
+  }
+}

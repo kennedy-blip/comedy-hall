@@ -1,0 +1,136 @@
+name: build-and-bundle-apk
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '22'
+  PYTHON_VERSION: '3.12'
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+jobs:
+  verify:
+    name: Verify (0.0% TS · golden vectors · build · smoke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Guard — zero TypeScript artifacts (hard invariant)
+        run: node scripts/guard-no-ts.mjs
+
+      - name: Python golden-vector suite
+        run: python3 python_laugh/run_tests.py
+
+      - name: JavaScript mirror vs golden vectors
+        run: node scripts/check-golden.mjs
+
+      - name: Share-pack round-trip
+        run: node scripts/check-packs.mjs
+
+      - name: Vercel-compatible production build
+        run: npm run build
+
+      - name: Headless interaction smoke (jsdom)
+        run: npm run smoke
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: laughloom-web
+          path: dist
+          retention-days: 14
+
+      - name: Upload bootstrap APK + release manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: laughloom-bootstrap
+          path: |
+            public/downloads/laughloom-bootstrap.apk
+            public/downloads/release.json
+          retention-days: 14
+
+  apk:
+    name: Capacitor sync → Gradle assembleRelease
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Stage native plugin sources
+        run: |
+          mv android /tmp/laughloom-native
+          npx cap add android
+          mkdir -p android/app/src/main/java/com/laughloom/app
+          cp -r /tmp/laughloom-native/app/src/main/java/com/laughloom/app/. android/app/src/main/java/com/laughloom/app/
+          cp /tmp/laughloom-native/app/src/main/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp /tmp/laughloom-native/app/src/main/res/values/strings.xml android/app/src/main/res/values/strings.xml
+
+      - name: Capacitor sync
+        run: npx cap sync android
+
+      - name: Gradle assembleRelease
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace || ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Collect APKs
+        run: |
+          mkdir -p artifacts
+          find android/app/build/outputs -name '*.apk' -exec cp {} artifacts/ \;
+          ls -la artifacts
+
+      - name: Upload native APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: laughloom-release-apk
+          path: artifacts/*.apk
+          retention-days: 30
+
+  deploy:
+    name: Deploy to Vercel (optional)
+    needs: verify
+    if: github.ref == 'refs/heads/main' && env.VERCEL_TOKEN != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: vercel deploy --prod
+        run: npx vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"

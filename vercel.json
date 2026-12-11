@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/laughloom.py": { "runtime": "python3.12", "maxDuration": 10 }
+  },
+  "rewrites": [
+    { "source": "/api/parity", "destination": "/api/laughloom?route=parity" },
+    { "source": "/api/share", "destination": "/api/laughloom?route=share" },
+    { "source": "/api/apk", "destination": "/api/laughloom?route=apk" }
+  ],
+  "headers": [
+    {
+      "source": "/downloads/(.*)",
+      "headers": [
+        { "key": "content-type", "value": "application/vnd.android.package-archive" },
+        { "key": "content-disposition", "value": "attachment; filename=\"laughloom-bootstrap.apk\"" }
+      ]
+    }
+  ]
+}

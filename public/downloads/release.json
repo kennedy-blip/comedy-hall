@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0-build.59",
+  "versionCode": 59,
+  "buildDate": "2025-01-06T18:00:00Z",
+  "package": "com.laughloom.app",
+  "label": "Bootstrap Package — install the CI build for the native app.",
+  "file": "laughloom-bootstrap.apk",
+  "url": "/downloads/laughloom-bootstrap.apk",
+  "sizeBytes": 2410,
+  "sha256": "b030255c70b2444526a6d7bc7c417378d9ba6a107eece11805fc0ece45be8a89",
+  "ciArtifact": "build-and-bundle-apk / laughloom-release-apk"
+}
