@@ -1,0 +1,13 @@
+{
+  "appId": "com.laughloom.app",
+  "appName": "LAUGH-LOOM",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b0b10"
+  },
+  "plugins": {
+    "LaughAlarm": { "exactAlarms": true },
+    "LaughTimer": { "foregroundService": true }
+  }
+}
