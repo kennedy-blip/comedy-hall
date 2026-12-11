@@ -3,7 +3,7 @@
 import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
-const SKIP = new Set(['node_modules', '.git', 'dist', '.svelte-kit', '.vercel', 'build', 'android', 'coverage']);
+const SKIP = new Set(['node_modules', '.git', 'dist', 'dist-harness', '.svelte-kit', '.vercel', 'build', 'android', 'coverage', 'public', 'artifacts', '.arena']);
 const KINDS = {
   '.svelte': 'Svelte',
   '.js': 'JavaScript',
