@@ -84,6 +84,12 @@
           <div class="row" style="justify-content:space-between"><span class="tiny">build date</span><span class="mono tiny">{release?.buildDate || '—'}</span></div>
           <div class="row" style="justify-content:space-between"><span class="tiny">package</span><span class="mono tiny">{release?.package}</span></div>
           <div class="row" style="justify-content:space-between"><span class="tiny">CI artifact</span><span class="mono tiny">{release?.ciArtifact || '—'}</span></div>
+          <a
+            class="tiny ci-link"
+            href="https://github.com/kennedy-blip/comedy-hall/actions/workflows/build-and-bundle-apk.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Native release APK — CI artifacts ↗</a>
         </div>
         <div class="divider"></div>
         <div>

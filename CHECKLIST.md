@@ -149,6 +149,7 @@ the dock contributes **0 %** while idle and is transient while awake.
 | 13.1 | Web manifest + icons | `public/manifest.webmanifest`, `icon.svg`, `icon-maskable.svg`; budget check asserts they ship | ✅ |
 | 13.2 | Service worker, network-first shell, never caches `/api/` | `public/sw.js` cache `laughloom-shell-v59`; registered in production only | ✅ |
 | 13.3 | 0.0 % TypeScript | `scripts/guard-no-ts.mjs` fails on `.ts/.tsx/tsconfig.json/lang="ts"`; `jsconfig.json` only | ✅ |
+| 13.5 | CI runs the same gate on Node 22 / Python 3.12 / Temurin 21 | `.github/workflows/build-and-bundle-apk.yml`: verify job 32–42 s, APK job 1 m 40 s, artifacts `laughloom-web`, `laughloom-release-apk`, `laughloom-bootstrap` | ✅ |
 | 13.4 | Stack composition manifest regenerated at build | `scripts/gen-manifest.mjs`; latest: Svelte 38.1 % · JS 34.9 % · CSS 13.4 % · Python 7.1 % · Kotlin 4.7 % · GLSL 1.4 % · HTML 0.2 % | ✅ (measured) |
 
 > Composition is measured from real line counts, not padded. The champion shares
@@ -202,8 +203,12 @@ Enforced by `scripts/check-budget.mjs` (runs after `vite build` in `npm run veri
 ## 16. Known limitations (stated, not hidden)
 
 1. **Native Gradle compile runs in CI only** — this sandbox has no JDK/Android SDK. The two
-   Kotlin plugins and `MainActivity` registration are complete and reviewed; the APK job in
-   `.github/workflows/build-and-bundle-apk.yml` is the compile gate.
+   Kotlin plugins and `MainActivity` registration are complete; the APK job in
+   `.github/workflows/build-and-bundle-apk.yml` is the compile gate. **Verified green:**
+   run [`48724364001`](https://github.com/kennedy-blip/comedy-hall/actions/runs/48724364001)
+   built the web bundle, `npx cap add android`, staged the plugin sources, ran
+   `./gradlew assembleRelease`, and uploaded the `laughloom-release-apk` artifact
+   (job 1 m 40 s). The Download Hub links to that workflow for the real installable build.
 2. **The Download Hub ships a bootstrap package** (2 410 B, SHA-256
    `b030255c70b24445…`) synthesized on the fly so the link never 404s. The installable
    native app is the CI artifact; the UI says so.

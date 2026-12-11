@@ -119,9 +119,12 @@ Full acceptance evidence per requirement: **[`CHECKLIST.md`](CHECKLIST.md)**.
 - `LaughAlarmPlugin.kt` — `setExactAndAllowWhileIdle`, persisted alarms, boot reschedule, notifications.
 - `LaughTimerPlugin.kt` — foreground `LightService`, `PARTIAL_WAKE_LOCK`, chronometer notification, per-zone `VibrationEffect`, `lightZone` events to JS.
 
-CI (`.github/workflows/build-and-bundle-apk.yml`) builds the web bundle, runs both
-golden suites, `npx cap add android`, copies the plugin sources in, and runs
-`./gradlew assembleRelease`, uploading the APK artifact.
+CI (`.github/workflows/build-and-bundle-apk.yml`) builds the web bundle, runs the full
+verify gate, `npx cap add android`, copies the plugin sources in, and runs
+`./gradlew assembleRelease`, uploading the APK artifact. Latest run: **verify 42 s ·
+Capacitor + Gradle release 1 m 40 s · three artifacts** (web build, release APK,
+bootstrap package). `capacitor.config.json` is intentionally JSON — the CLI cannot read
+an ESM config under `"type": "module"`.
 
 ## Serverless
 
