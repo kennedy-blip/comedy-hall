@@ -12,9 +12,9 @@
   let url = $state('');
 
   onMount(async () => {
-    url = `${location.origin}/downloads/laughloom-bootstrap.apk`;
+    url = new URL(`${import.meta.env.BASE_URL}downloads/laughloom-bootstrap.apk`, location.origin).href;
     try {
-      const res = await fetch('/downloads/release.json');
+      const res = await fetch(`${import.meta.env.BASE_URL}downloads/release.json`);
       if (!res.ok) throw new Error('missing manifest');
       release = await res.json();
     } catch {

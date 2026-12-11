@@ -3,6 +3,8 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 // 0.0% TypeScript invariant: this project has no *.ts / *.tsx / tsconfig.json.
 export default defineConfig({
+  // GitHub Pages serves project sites from a sub-path; VITE_BASE keeps one build config.
+  base: process.env.VITE_BASE || '/',
   plugins: [svelte()],
   resolve: { alias: { $lib: '/src/lib' } },
   server: {
