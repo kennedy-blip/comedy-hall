@@ -135,7 +135,19 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace || ./gradlew assembleDebug --no-daemon --stacktrace
+          for attempt in 1 2 3; do
+            echo "::group::assembleRelease attempt ${attempt}"
+            if ./gradlew assembleRelease --no-daemon --stacktrace --console=plain; then
+              echo "::endgroup::"
+              echo "release build ok on attempt ${attempt}"
+              exit 0
+            fi
+            echo "::endgroup::"
+            echo "attempt ${attempt} failed — retrying"
+            sleep $((attempt * 15))
+          done
+          echo "release build failed three times — falling back to assembleDebug"
+          ./gradlew assembleDebug --no-daemon --stacktrace --console=plain
 
       - name: Debug-signed sideload build
         working-directory: android
