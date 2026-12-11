@@ -86,10 +86,10 @@
           <div class="row" style="justify-content:space-between"><span class="tiny">CI artifact</span><span class="mono tiny">{release?.ciArtifact || '—'}</span></div>
           <a
             class="tiny ci-link"
-            href="https://github.com/kennedy-blip/comedy-hall/actions/workflows/build-and-bundle-apk.yml"
+            href="https://github.com/kennedy-blip/comedy-hall/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
-          >Native release APK — CI artifacts ↗</a>
+          >Native release APK — GitHub release ↗</a>
         </div>
         <div class="divider"></div>
         <div>

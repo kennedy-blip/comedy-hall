@@ -3,8 +3,17 @@ name: build-and-bundle-apk
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Publish this tag as a GitHub release (e.g. v1.0.0-build.59). Empty = no release.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
 
 env:
   NODE_VERSION: '22'
@@ -140,6 +149,53 @@ jobs:
           name: laughloom-release-apk
           path: artifacts/*.apk
           retention-days: 30
+
+  release:
+    name: Publish release (APK + SHA-256)
+    needs: [verify, apk]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: laughloom-release-apk
+          path: artifacts
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: laughloom-bootstrap
+          path: bootstrap
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          TAG="${TAG:-${GITHUB_REF_NAME}}"
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" \
+              --title "LAUGH-LOOM ${TAG#v}" \
+              --notes "Native release APK built by CI from ${GITHUB_SHA::7}. Assets: laughloom-release-apk (installable Capacitor build with both Kotlin plugins), SHA256SUMS.txt, and the bootstrap package served by the Download Hub. The web app runs fully offline and is deployed from main."
+          fi
+          gh release view "$RELEASE_TAG" --json url --jq '.url' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Attach APK + checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd artifacts
+          sha256sum *.apk | tee SHA256SUMS.txt
+          gh release upload "$RELEASE_TAG" ./*.apk ./SHA256SUMS.txt --clobber
+          cd ..
+          gh release upload "$RELEASE_TAG" ./bootstrap/* --clobber
+          gh release view "$RELEASE_TAG" --json assets --jq '.assets[] | "\(.name) \(.size) bytes"'
 
   deploy:
     name: Deploy to Vercel (optional)
