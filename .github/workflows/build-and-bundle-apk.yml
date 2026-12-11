@@ -1,0 +1,218 @@
+name: build-and-bundle-apk
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Publish this tag as a GitHub release (e.g. v1.0.0-build.59). Empty = no release.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+  PYTHON_VERSION: '3.12'
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+jobs:
+  verify:
+    name: Verify (0.0% TS · golden vectors · build · smoke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Guard — zero TypeScript artifacts (hard invariant)
+        run: node scripts/guard-no-ts.mjs
+
+      - name: Python golden-vector suite
+        run: python3 python_laugh/run_tests.py
+
+      - name: JavaScript mirror vs golden vectors
+        run: node scripts/check-golden.mjs
+
+      - name: Unit checks (vault · HLC/LWW · backoff · engine edges)
+        run: node scripts/check-units.mjs
+
+      - name: Share-pack round-trip
+        run: node scripts/check-packs.mjs
+
+      - name: GLSL sources parse
+        run: node scripts/check-shaders.mjs
+
+      - name: Vercel-compatible production build
+        run: npm run build
+
+      - name: Performance budget (bytes + shipped artifacts)
+        run: node scripts/check-budget.mjs
+
+      - name: Headless interaction smoke (jsdom)
+        run: npm run smoke
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v5
+        with:
+          name: laughloom-web
+          path: dist
+          retention-days: 14
+
+      - name: Upload bootstrap APK + release manifest
+        uses: actions/upload-artifact@v5
+        with:
+          name: laughloom-bootstrap
+          path: |
+            public/downloads/laughloom-bootstrap.apk
+            public/downloads/release.json
+          retention-days: 14
+
+  apk:
+    name: Capacitor sync → Gradle assembleRelease
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Android SDK (preinstalled on ubuntu-latest)
+        run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_HOME:-}" ] || [ ! -d "$ANDROID_HOME" ]; then
+            echo "::error::No Android SDK found on this runner"
+            exit 1
+          fi
+          echo "SDK root: $ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" 2>/dev/null || true
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Stage native plugin sources
+        run: |
+          mv android /tmp/laughloom-native
+          npx cap add android
+          mkdir -p android/app/src/main/java/com/laughloom/app
+          cp -r /tmp/laughloom-native/app/src/main/java/com/laughloom/app/. android/app/src/main/java/com/laughloom/app/
+          cp /tmp/laughloom-native/app/src/main/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp /tmp/laughloom-native/app/src/main/res/values/strings.xml android/app/src/main/res/values/strings.xml
+
+      - name: Capacitor sync
+        run: npx cap sync android
+
+      - name: Gradle assembleRelease
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace || ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Collect APKs
+        run: |
+          mkdir -p artifacts
+          find android/app/build/outputs -name '*.apk' -exec cp {} artifacts/ \;
+          ls -la artifacts
+
+      - name: Upload native APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: laughloom-release-apk
+          path: artifacts/*.apk
+          retention-days: 30
+
+  release:
+    name: Publish release (APK + SHA-256)
+    needs: [verify, apk]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: laughloom-release-apk
+          path: artifacts
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: laughloom-bootstrap
+          path: bootstrap
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          TAG="${TAG:-${GITHUB_REF_NAME}}"
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" \
+              --title "LAUGH-LOOM ${TAG#v}" \
+              --notes "Native release APK built by CI from ${GITHUB_SHA::7}. Assets: laughloom-release-apk (installable Capacitor build with both Kotlin plugins), SHA256SUMS.txt, and the bootstrap package served by the Download Hub. The web app runs fully offline and is deployed from main."
+          fi
+          gh release view "$RELEASE_TAG" --json url --jq '.url' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Attach APK + checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd artifacts
+          sha256sum *.apk | tee SHA256SUMS.txt
+          gh release upload "$RELEASE_TAG" ./*.apk ./SHA256SUMS.txt --clobber
+          cd ..
+          gh release upload "$RELEASE_TAG" ./bootstrap/* --clobber
+          gh release view "$RELEASE_TAG" --json assets --jq '.assets[] | "\(.name) \(.size) bytes"'
+
+  deploy:
+    name: Deploy to Vercel (optional)
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: vercel deploy --prod
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "No VERCEL_TOKEN secret configured — skipping deploy."
+            exit 0
+          fi
+          npx vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"

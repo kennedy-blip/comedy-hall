@@ -1,0 +1,17 @@
+import { defineConfig } from 'vite';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+
+// 0.0% TypeScript invariant: this project has no *.ts / *.tsx / tsconfig.json.
+export default defineConfig({
+  plugins: [svelte()],
+  resolve: { alias: { $lib: '/src/lib' } },
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    strictPort: true,
+    allowedHosts: true,
+    hmr: { clientPort: 443 }
+  },
+  preview: { host: '0.0.0.0', port: 4173, allowedHosts: true },
+  build: { target: 'es2022', chunkSizeWarningLimit: 1200 }
+});

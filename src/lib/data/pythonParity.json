@@ -1,0 +1,144 @@
+{
+  "runtime": "3.11.2",
+  "lang": "python",
+  "checks": [
+    {
+      "engine": "laughMeter",
+      "vector": "events",
+      "ok": true,
+      "got": [
+        [
+          150.0,
+          700.0
+        ],
+        [
+          2600.0,
+          3400.0
+        ],
+        [
+          9000.0,
+          9500.0
+        ]
+      ]
+    },
+    {
+      "engine": "laughMeter",
+      "vector": "LPM",
+      "ok": true,
+      "got": 14.399999999999999
+    },
+    {
+      "engine": "laughMeter",
+      "vector": "peak dBFS",
+      "ok": true,
+      "got": -12.4
+    },
+    {
+      "engine": "laughMeter",
+      "vector": "threshold",
+      "ok": true,
+      "got": -40.0
+    },
+    {
+      "engine": "seatSight",
+      "vector": "30 scores \u00b10.01",
+      "ok": true,
+      "got": 0.00499
+    },
+    {
+      "engine": "seatSight",
+      "vector": "top-3 ranking",
+      "ok": true,
+      "got": [
+        "R1C3",
+        "R1C4",
+        "R2C3"
+      ]
+    },
+    {
+      "engine": "setTimer",
+      "vector": "bit durations",
+      "ok": true,
+      "got": [
+        82.0,
+        111.0,
+        55.5
+      ]
+    },
+    {
+      "engine": "setTimer",
+      "vector": "set total",
+      "ok": true,
+      "got": 248.5
+    },
+    {
+      "engine": "setTimer",
+      "vector": "clock",
+      "ok": true,
+      "got": "4:08.5"
+    },
+    {
+      "engine": "setTimer",
+      "vector": "light schedule",
+      "ok": true,
+      "got": {
+        "green": 0.0,
+        "yellow": 210.0,
+        "red": 270.0,
+        "blackout": 300.0
+      }
+    },
+    {
+      "engine": "setTimer",
+      "vector": "yellow verdict",
+      "ok": true,
+      "got": {
+        "zone": "yellow",
+        "secondsToRed": 21.5
+      }
+    },
+    {
+      "engine": "bucketLot",
+      "vector": "seed",
+      "ok": true,
+      "got": 3839220761
+    },
+    {
+      "engine": "bucketLot",
+      "vector": "golden order",
+      "ok": true,
+      "got": [
+        "Sam Torres",
+        "Jonah Reed",
+        "Tunde Balogun",
+        "Dego Kimani",
+        "Leah Mbeki",
+        "Vik Sandhu",
+        "Priya Nair",
+        "Maya Okafor",
+        "Ruth Wanjiku",
+        "Achieng Otieno"
+      ]
+    },
+    {
+      "engine": "bucketLot",
+      "vector": "date+1 changes order",
+      "ok": true,
+      "got": true
+    },
+    {
+      "engine": "bucketLot",
+      "vector": "deterministic repeat",
+      "ok": true,
+      "got": true
+    }
+  ],
+  "pass": true,
+  "timings": {
+    "laugh": 0.09351800008516875,
+    "seatsight": 0.06402700000762707,
+    "settimer": 0.005024999950364872,
+    "bucketlot": 0.07261600001129409
+  },
+  "generatedAt": "2026-12-11T05:33:06Z"
+}
