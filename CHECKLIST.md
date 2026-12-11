@@ -220,9 +220,11 @@ Enforced by `scripts/check-budget.mjs` (runs after `vite build` in `npm run veri
 5. **No payments** — bookings are demo tickets only, labelled as such.
 6. **Laugh detection is an energy/hysteresis heuristic**, not AI recognition, and is
    labelled that way in every surface that shows it.
-7. **Vercel deploy needs a token** — the workflow's deploy job no-ops with a message when
-   `VERCEL_TOKEN` is absent. Supabase/Vercel connectors are enabled for this session, but no
-   project has been created without an explicit go-ahead.
+7. **Production host** — https://laughloom.vercel.app (Vercel project `laughloom`, built from
+   `main`). `/api/parity` returns `pass: true` from the deployed Python 3.12 function. The
+   workflow's optional `deploy` job still no-ops when `VERCEL_TOKEN` is absent; deployments in
+   this session were created through the Vercel connector, and the account's free plan caps
+   API deployments per day (`api-deployments-free-per-day`), so a redeploy can be rate-limited.
 
 ---
 

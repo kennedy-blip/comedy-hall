@@ -9,6 +9,9 @@ timer, a set-writing studio, a microphone laugh tracker, and shareable
 **Showtime-first, clutter-never.** The hall is the app. Engineering surfaces live
 inside the Admin Inspector.
 
+**Live:** <https://laughloom.vercel.app> · **Release:** [v1.0.0-build.59](https://github.com/kennedy-blip/comedy-hall/releases/tag/v1.0.0-build.59)
+(`app-debug.apk` sideload build, `app-release-unsigned.apk`, SHA-256) · **CI:** [build-and-bundle-apk](https://github.com/kennedy-blip/comedy-hall/actions/workflows/build-and-bundle-apk.yml)
+
 - **Package** `com.laughloom.app` · **Version** `1.0.0-build.59`
 - **Stack** Svelte 5 (JS-only) · pure ES2024 · Python 3.12 · Kotlin · GLSL · CSS
 - **TypeScript** 0.0% — enforced by `scripts/guard-no-ts.mjs` in CI
