@@ -193,6 +193,7 @@ h4 {
   pointer-events: none;
 }
 
+
 .underlay {
   position: fixed;
   inset: 0;
@@ -659,6 +660,7 @@ h4 {
 
 .dock-wrap {
   position: fixed;
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.28s ease;
   bottom: 16px;
   left: 0;
   right: 0;
@@ -666,6 +668,22 @@ h4 {
   display: flex;
   justify-content: center;
   pointer-events: none;
+}
+
+/* idle recess keeps permanent chrome at header-only (<= 8vh) */
+.dock-wrap.idle {
+  transform: translateY(130%);
+  opacity: 0;
+}
+
+.dock-wrap.idle .dock {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-wrap {
+    transition: none;
+  }
 }
 
 .dock {
@@ -1321,6 +1339,43 @@ table.data tr:last-child td { border-bottom: 0; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ------------------------------------------------------------ small screens */
+
+@media (max-width: 720px) {
+  .chrome-bar { gap: 6px; }
+  .hall-surface { padding: 14px 10px 118px; }
+  .hero { padding: 18px 16px; min-height: 0; }
+  .hero h1 { font-size: clamp(30px, 9.4vw, 46px); }
+  .hero-line { font-size: 12.5px; }
+  .run-light { min-height: 60px; padding: 13px 16px; gap: 10px; }
+  .run-light .mic { font-size: 21px; }
+  .run-light small { font-size: 9px; }
+  .section-head { margin: 20px 0 10px; }
+  .section-head h2 { font-size: 17px; }
+  .drawer-layer { padding: 8px 8px 82px; }
+  .drawer { border-radius: 22px; }
+  .drawer-head { padding: 12px 14px; }
+  .drawer-head h2 { font-size: 16px; }
+  .drawer-body { padding: 14px 13px 20px; }
+  .seatmap { padding: 12px; gap: 6px; }
+  .seat { border-radius: 9px 9px 7px 7px; }
+  .legend { gap: 8px; font-size: 8.5px; }
+  .light-timer { font-size: clamp(62px, 23vw, 120px); }
+  .light-top { flex-wrap: wrap; gap: 6px; }
+  .toast-stack { bottom: 78px; }
+  .meter-stats { gap: 8px; }
+  .stat { min-width: 62px; }
+  .stat .v { font-size: 17px; }
+}
+
+@media (max-width: 420px) {
+  .chip { font-size: 10px; padding: 4px 8px; }
+  .hero h1 { font-size: clamp(28px, 9vw, 38px); }
+  .seat { width: 26px; height: 26px; font-size: 8px; }
+  .seat-row { gap: 4px; }
+  .seat .score { font-size: 6px; }
 }
 
 /* scrollbars */

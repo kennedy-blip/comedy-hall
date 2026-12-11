@@ -83,6 +83,18 @@
         <span class="eyebrow">NIGHT BOARD</span>
         <span class="tiny">demo season</span>
       </div>
+      <div class="scroll-x" role="group" aria-label="Night calendar">
+        {#each SHOWS as s (s.id)}
+          <button
+            class="chip calendar-chip"
+            class:on={s.id === hall.selectedShowId}
+            onclick={() => choose(s.id)}
+            title={`${s.title} · ${s.time}`}
+          >
+            {s.night === DEMO_NIGHT.date ? 'DEMO' : new Date(s.night + 'T20:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric' })}
+          </button>
+        {/each}
+      </div>
       <div class="show-list">
         {#each SHOWS as s (s.id)}
           <ShowCard show={s} active={s.id === hall.selectedShowId} onselect={choose} />
@@ -153,5 +165,11 @@
   }
   @media (max-width: 880px) {
     .seatpanel { grid-template-columns: 1fr; }
+  }
+  .calendar-chip { cursor: pointer; }
+  .calendar-chip.on {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--ink);
   }
 </style>

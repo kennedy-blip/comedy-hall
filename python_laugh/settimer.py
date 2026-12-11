@@ -48,7 +48,8 @@ def verdict(set_seconds_value: float, slot_seconds: float):
 
 
 def clock(seconds: float) -> str:
-    """248.5 -> '4:08.5'"""
-    m = int(seconds // 60)
-    s = seconds - m * 60
+    """248.5 -> '4:08.5'. Rounds to tenths first so 59.95 is 1:00.0."""
+    tenths = int(round(seconds * 10))
+    m = tenths // 600
+    s = (tenths % 600) / 10.0
     return f"{m}:{s:04.1f}"

@@ -149,8 +149,8 @@
 <div class="meter">
   <div class="row" style="justify-content:space-between; margin-bottom:8px">
     <span class="eyebrow">LAUGH-TRACKER · ENVELOPE</span>
-    <span class="badge {mode === 'mic' ? 'ok' : mode === 'demo' ? 'sim' : 'idle'}">
-      {mode === 'mic' ? 'MIC ACTIVE' : mode === 'demo' ? 'SIMULATOR ACTIVE' : 'MIC IDLE'}
+    <span class="badge {mode === 'mic' ? 'ok' : mode === 'demo' || mode === 'replay' ? 'sim' : 'idle'}">
+      {mode === 'mic' ? 'MIC ACTIVE' : mode === 'demo' ? 'SIMULATOR ACTIVE' : mode === 'replay' ? 'REPLAY · RECORDED SET' : 'MIC IDLE'}
     </span>
   </div>
   <canvas bind:this={canvas} class="meter-canvas" style={`height:${height}px`} aria-label="Laugh tracker envelope"></canvas>

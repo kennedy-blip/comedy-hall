@@ -11,6 +11,7 @@
     stopMeter,
     saveSession,
     analyseMeterFrames,
+    startReplayMeter,
     can,
     setRbac,
     toast
@@ -161,7 +162,10 @@
             <div class="panel">
               <div class="row" style="justify-content:space-between">
                 <h3>{selected.label}</h3>
-                <button class="btn sm" onclick={() => exportSession(selected)}>Export JSON</button>
+                <div class="row" style="gap:4px">
+                  <button class="btn sm" onclick={() => startReplayMeter(selected.frames)}>▶ Replay</button>
+                  <button class="btn sm" onclick={() => exportSession(selected)}>Export JSON</button>
+                </div>
               </div>
               <div class="mono tiny">{selected.id} · {selected.source} · {new Date(selected.at || Date.now()).toLocaleString()}</div>
               <div class="divider"></div>

@@ -45,7 +45,11 @@
 
   <div class="chrome-group hide-sm">
     <span class="clock mono">{time}</span>
-    <span class="live-dot" title="Local-first hall — offline capable"></span>
+    {#if !hall.netOnline}
+      <span class="badge bad" title="Everything still works locally">OFFLINE</span>
+    {:else}
+      <span class="live-dot" title="Local-first hall — offline capable"></span>
+    {/if}
   </div>
 
   <div class="night-switch" role="group" aria-label="Night switcher">

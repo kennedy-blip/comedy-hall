@@ -37,13 +37,51 @@ function openDb() {
   return dbPromise;
 }
 
+let autoSeq = 1;
+
+/** A tiny in-memory stand-in with the same shape as an IDBObjectStore. */
+function memoryStore(store) {
+  const map = memory.get(store);
+  return {
+    put(value) {
+      let key = value.id ?? value.key ?? value.seq;
+      if (store === 'outbox') {
+        if (value.seq == null) value.seq = autoSeq++;
+        key = value.seq;
+      }
+      if (key == null) key = autoSeq++;
+      map.set(key, value);
+      return { result: key };
+    },
+    get(key) {
+      return { result: map.get(key) };
+    },
+    getAll() {
+      return { result: [...map.values()] };
+    },
+    delete(key) {
+      map.delete(key);
+      return { result: undefined };
+    },
+    clear() {
+      map.clear();
+      return { result: undefined };
+    }
+  };
+}
+
 function tx(store, mode, run) {
   return openDb().then(
     (db) =>
       new Promise((resolve, reject) => {
         if (!db) {
           usingMemory = true;
-          resolve(run({ memoryOnly: true }));
+          try {
+            const result = run(memoryStore(store));
+            resolve(result && result.__req ? result.__req.result : result);
+          } catch (err) {
+            reject(err);
+          }
           return;
         }
         const t = db.transaction(store, mode);

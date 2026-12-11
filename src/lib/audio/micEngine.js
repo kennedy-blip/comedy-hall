@@ -79,11 +79,14 @@ export class MicEngine {
     return this.status();
   }
 
-  /** SIMULATOR ACTIVE — replays the committed demo crowd envelope in real time. */
-  startDemo({ loop = true } = {}) {
+  /**
+   * SIMULATOR ACTIVE — replays the committed demo crowd envelope in real time.
+   * Passing `frames` replays a recorded session instead (mode: 'replay').
+   */
+  startDemo({ loop = true, frames = null } = {}) {
     this.stop();
-    this.mode = 'demo';
-    this.demoFrames = fixtureFrames();
+    this.mode = frames ? 'replay' : 'demo';
+    this.demoFrames = frames ? frames.slice() : fixtureFrames();
     this.demoIndex = 0;
     this.demoLoop = loop;
     this.sessionStart = Date.now();

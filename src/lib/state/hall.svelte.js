@@ -76,6 +76,8 @@ export const hall = $state({
   drawer: null,
   toasts: [],
   now: Date.now(),
+  netOnline: typeof navigator === 'undefined' ? true : navigator.onLine !== false,
+  dockIdle: false,
   today: new Date().toISOString().slice(0, 10),
   nightIndex: 0,
   selectedShowId: SHOWS[0].id,
@@ -109,7 +111,9 @@ export const hall = $state({
     zone: 'green',
     performerIndex: 0,
     nativeForeground: false,
-    haptics: true
+    haptics: true,
+    startedAt: 0,
+    elapsedAtStart: 0
   },
   bits: clone(BITS),
   setLists: clone(SET_LISTS),
@@ -448,6 +452,8 @@ export function openLight(slotSeconds) {
   }
   hall.light.open = true;
   hall.light.elapsed = 0;
+  hall.light.elapsedAtStart = 0;
+  hall.light.startedAt = 0;
   hall.light.zone = 'green';
   // Spotlight theme is auto-offered for the darkroom
   if (hall.theme !== 'spotlight' && hall.theme !== 'eco') {
@@ -463,18 +469,45 @@ export function closeLight() {
   hall.light.zone = 'green';
 }
 
+/** Wall-clock anchored elapsed time — no rAF accumulation drift. */
+export function lightElapsedNow(now = performance.now()) {
+  const l = hall.light;
+  if (!l.running || l.paused || !l.startedAt) return l.elapsed;
+  return Math.min(l.slotSeconds, l.elapsedAtStart + (now - l.startedAt) / 1000);
+}
+
 export function lightStart() {
-  hall.light.running = true;
-  hall.light.paused = false;
+  const l = hall.light;
+  if (!l.running) {
+    l.elapsedAtStart = l.elapsed;
+    l.running = true;
+    l.paused = false;
+  } else if (l.paused) {
+    l.elapsedAtStart = l.elapsed;
+    l.startedAt = performance.now();
+    l.paused = false;
+  }
+  if (!l.startedAt) l.startedAt = performance.now();
 }
 
 export function lightPause() {
-  if (!hall.light.running) return;
-  hall.light.paused = !hall.light.paused;
+  const l = hall.light;
+  if (!l.running) return;
+  if (!l.paused) {
+    l.elapsed = lightElapsedNow();
+    l.elapsedAtStart = l.elapsed;
+    l.paused = true;
+  } else {
+    l.elapsedAtStart = l.elapsed;
+    l.startedAt = performance.now();
+    l.paused = false;
+  }
 }
 
 export function lightReset() {
   hall.light.elapsed = 0;
+  hall.light.elapsedAtStart = 0;
+  hall.light.startedAt = 0;
   hall.light.zone = 'green';
   hall.light.running = false;
   hall.light.paused = false;
@@ -483,6 +516,10 @@ export function lightReset() {
 export function lightAdvancePerformer() {
   hall.light.performerIndex = (hall.light.performerIndex + 1) % hall.runningOrder.length;
   hall.light.elapsed = 0;
+  hall.light.elapsedAtStart = 0;
+  hall.light.startedAt = 0;
+  hall.light.running = false;
+  hall.light.paused = false;
   hall.light.zone = 'green';
   toast(`Handoff — ${COMEDIANS.find((c) => c.id === hall.runningOrder[hall.light.performerIndex])?.name} is up.`, 'info');
 }
@@ -493,8 +530,11 @@ export function setLightSlot(slotId) {
   hall.light.slotId = slot.id;
   hall.light.slotSeconds = slot.seconds;
   hall.light.elapsed = 0;
+  hall.light.elapsedAtStart = 0;
+  hall.light.startedAt = 0;
   hall.light.zone = 'green';
   hall.light.running = false;
+  hall.light.paused = false;
 }
 
 export function lightZoneTick(elapsed) {
@@ -681,6 +721,21 @@ export async function startMeter() {
       : 'SIMULATOR ACTIVE — generated demo crowd drives the meter.',
     hall.meter.mode === 'mic' ? 'ok' : 'sim'
   );
+}
+
+/** Replay a recorded session through the meter (per-bit timeline, live LPM). */
+export async function startReplayMeter(frames) {
+  if (!frames?.length) {
+    toast('That session has no envelope to replay.', 'warn');
+    return;
+  }
+  await micEngine.stop();
+  hall.meter.frames = [];
+  hall.meter.result = null;
+  hall.meter.live = true;
+  micEngine.startDemo({ frames, loop: false });
+  hall.meter.mode = 'replay';
+  toast('REPLAY — recorded set driving the meter.', 'sim');
 }
 
 export async function stopMeter() {

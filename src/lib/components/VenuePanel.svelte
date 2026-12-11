@@ -13,4 +13,9 @@
   </div>
   <p class="tiny" style="margin-top:10px">{venue.address}</p>
   <p class="tiny">{venue.accessibility}</p>
+  <div class="meta-row" style="margin-top:10px">
+    <span class="chip">Members' early window · open</span>
+    <span class="chip">Priority seating · free</span>
+    <span class="chip">No ads, no paywall</span>
+  </div>
 </div>

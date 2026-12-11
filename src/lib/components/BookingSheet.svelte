@@ -27,7 +27,7 @@
   <div class="row" style="justify-content:space-between">
     <div>
       <div class="label">Your seats</div>
-      <div class="mono" style="font-size:13px">
+      <div class="mono" style="font-size:13px" aria-live="polite">
         {hall.seatSelection.length ? hall.seatSelection.slice().sort().join(' · ') : 'none selected'}
       </div>
     </div>

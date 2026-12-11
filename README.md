@@ -21,7 +21,10 @@ inside the Admin Inspector.
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # production bundle (also regenerates stack manifest + bootstrap APK)
-npm run verify     # TS guard · Python vectors · JS vectors · build · headless smoke
+npm run verify     # TS guard · Python vectors · JS vectors · units · packs · shaders
+                   # · build · performance budget · headless smoke
+npm run test:units # 29 vault/CRDT/engine edge-case checks
+npm run check:budget # shipped-byte budgets against dist/
 ```
 
 App opens onto **TONIGHT** — the demo hall's live night, the running order, and one
@@ -57,12 +60,14 @@ query the live Python runtime at `/api/parity`.
 
 | Surface | Notes |
 | --- | --- |
-| **TONIGHT** | Night board, lineup, venue page, seat map with SEAT-SIGHT scores, "Best 4 seats", demo booking → locally generated QR ticket, comedian profiles + follows. |
+| **TONIGHT** | Night board with a tap-through night calendar, lineup, venue page, seat map with SEAT-SIGHT scores, "Best 4 seats", demo booking → locally generated QR ticket, comedian profiles + follows. |
 | **THE BUCKET** | Sign-up (name, set length, new-material flag), seeded draw with name-by-name flip reveal, host running-order override, bucket-call notification. |
 | **THE LIGHT** | Full-screen green → yellow → red → blackout timer, slot presets, performer handoff, haptics, gamepad, native foreground-service hook. |
 | **SET-LOOM** | Bit library, sentence-level laugh markers, drag-ordered set builder with live timing ("4:08.5 · lands YELLOW"), callback matcher, rehearsal into LAUGH-TRACKER. |
-| **LAUGH LAB & SHARE** | Envelope analytics (WebGL2 ribbon), LPM/peak/event timeline, per-bit breakdown, JSON export, share packs + QR, visible sync queue with jittered exponential backoff. |
+| **LAUGH LAB & SHARE** | Envelope analytics (WebGL2 ribbon), LPM/peak/event timeline, per-bit breakdown, JSON export, share packs + QR, **session replay** of a recorded set, visible sync queue with jittered exponential backoff. |
 | **Admin Inspector** | Parity board (JS vs Python), envelope viewer, seat geometry visualizer, lottery seed + PRNG trace, vault/sync internals, measured stack composition, telemetry export. |
+| **Stage Mode** | Chrome-free standby screen, oversized RUN THE LIGHT pill, up-next chip, keyboard hints; closing the light returns to standby, `Exit stage mode` restores the hall. |
+| **Guided tour** | Four coach marks on first run (professional preset), dismissal persisted in the vault. |
 
 ### Honest labelling (by design)
 
@@ -81,6 +86,25 @@ outbox backs off 0.5 s → 30 s, jittered ±20%.
 
 Everything above works in airplane mode. Python exists for parity verification
 and share-code resolution only.
+
+## Installable & offline
+
+`public/manifest.webmanifest` + `public/sw.js` (production only): network-first for
+navigations, stale-while-revalidate for assets, **`/api/` is never cached**. The
+header shows an `OFFLINE` chip when the network drops; every hall feature keeps
+working from the vault, and the outbox drains when connectivity returns.
+
+Permanent chrome is one header bar capped at `8vh`; the gooey dock recesses after
+6 s idle and wakes on any pointer, key, scroll or focus event.
+
+## Budgets
+
+`scripts/check-budget.mjs` fails the build past **320 kB JS / 110 kB gzip**,
+**64 kB CSS / 14 kB gzip**, 460 kB `dist/`, or 3 JS chunks, and asserts the PWA
+manifest, icons, service worker and bootstrap APK all ship. Current run:
+**245 kB JS (89 kB gz) · 43 kB CSS (9 kB gz) · one chunk · ~2.3 s build**.
+
+Full acceptance evidence per requirement: **[`CHECKLIST.md`](CHECKLIST.md)**.
 
 ## Input
 

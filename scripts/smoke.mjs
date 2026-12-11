@@ -42,7 +42,7 @@ const report = {
   theme: doc.documentElement.dataset.theme,
   bodyText: doc.body.textContent.replace(/\s+/g, ' ').slice(0, 260)
 };
-console.log(JSON.stringify(report, null, 2));
+if (process.env.SMOKE_VERBOSE) console.log(JSON.stringify(report, null, 2));
 if (errors.length) {
   console.error('\nRUNTIME ERRORS:');
   for (const e of errors.slice(0, 20)) console.error(' -', e);
@@ -56,10 +56,20 @@ function step(name, ok, extra = '') {
 
 const W = dom.window;
 
+// 0. Curtain intro — present (or already auto-dismissed) and skippable
+const curtain = doc.querySelector('.curtain');
+step('intro curtain is skippable', !curtain || !!curtain.querySelector('.skip'));
+curtain?.querySelector('.skip')?.click();
+await wait(30);
+step('skip dismisses the curtain', !doc.querySelector('.curtain'));
+
 // 1. RUN THE LIGHT -> full-screen timer in well under 10 s
+const t0 = performance.now();
 doc.querySelector('.run-light').click();
-await wait(150);
+await wait(20);
+const openMs = Math.round(performance.now() - t0);
 step('THE LIGHT opens', !!doc.querySelector('.light-overlay'));
+step('light opens in <1 s', openMs < 1000, `${openMs} ms`);
 step('light timer rendered', /\d:\d\d\.\d/.test(doc.querySelector('.light-timer')?.textContent || ''));
 doc.querySelector('.light-overlay .light-btn')?.click();
 await wait(120);
@@ -133,7 +143,29 @@ const deskBtn = [...doc.querySelectorAll('.phone .chrome-bar button')].find((b) 
 deskBtn?.click();
 await wait(200);
 
-// 8. Download Hub — dynamic fallback, never 404
+// 8. Guided preset -> coach tour -> Stage Mode standby
+doc.querySelector('.brand')?.click();
+await wait(200);
+[...doc.querySelectorAll('.drawer button')].find((b) => /^Guided/.test(b.textContent.trim()))?.click();
+await wait(200);
+step('guided preset shows coach tour', /GUIDED/.test(doc.querySelector('.tour-card')?.textContent || ''));
+doc.querySelector('.tour-card .close-x')?.click();
+await wait(250);
+step('tour can be skipped', !doc.querySelector('.tour-card'));
+
+[...doc.querySelectorAll('.drawer .preset')].find((b) => /Stage Mode/.test(b.textContent))?.click();
+await wait(300);
+step('stage mode opens THE LIGHT', !!doc.querySelector('.light-overlay'));
+doc.querySelector('.light-overlay .light-btn')?.click();
+await wait(250);
+step('closing the light reveals stage standby', !!doc.querySelector('.stage-standby'));
+[...doc.querySelectorAll('.stage-standby button')].find((b) => /Exit stage mode/.test(b.textContent))?.click();
+await wait(250);
+step('exiting stage mode restores the hall', !doc.querySelector('.stage-standby') && !!doc.querySelector('.dock'));
+doc.querySelector('.close-x')?.click();
+await wait(150);
+
+// 9. Download Hub — dynamic fallback, never 404
 doc.querySelector('[aria-label="Download Hub"]')?.click();
 await wait(300);
 const dlBtn = [...doc.querySelectorAll('.drawer button')].find((b) => /Verify download path/.test(b.textContent));
@@ -145,7 +177,7 @@ step('download path verified or synthesized', /synthesized|checksum|Bootstrap Pa
 doc.querySelector('.close-x')?.click();
 await wait(150);
 
-// 9. Admin inspector parity board
+// 10. Admin inspector parity board
 doc.querySelector('[aria-label="Admin Inspector"]')?.click();
 await wait(700);
 const drawerText = doc.querySelector('.drawer')?.textContent || '';
@@ -155,7 +187,15 @@ step('0.0% TS assertion visible', /0\.0% TS/.test(doc.body.textContent || ''));
 doc.querySelector('.close-x')?.click();
 await wait(120);
 
+// 11. Chrome budget — the idle dock recesses out of the persistent layer
+await wait(6400);
+step('idle dock recesses', doc.querySelector('.dock-wrap')?.classList.contains('idle'));
+W.dispatchEvent(new W.Event('pointermove'));
+await wait(80);
+step('pointer wakes the dock', !doc.querySelector('.dock-wrap')?.classList.contains('idle'));
+
 const failed = steps.filter((s) => !s.ok);
+console.log(`\n${steps.length} interaction steps`);
 for (const s of steps) console.log(`${s.ok ? '✔' : '✖'} ${s.name}${s.extra ? '  · ' + s.extra : ''}`);
 if (failed.length) console.error(`\n${failed.length} interaction step(s) failed`);
 

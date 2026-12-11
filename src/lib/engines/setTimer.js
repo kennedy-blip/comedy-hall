@@ -35,10 +35,11 @@ export function verdict(totalSeconds, slotSeconds) {
   };
 }
 
-/** 248.5 -> '4:08.5' */
+/** 248.5 -> '4:08.5'. Rounds to tenths first so 59.95 is 1:00.0, never 0:60.0. */
 export function clock(seconds) {
-  const m = Math.floor(seconds / 60);
-  const s = seconds - m * 60;
+  const tenths = Math.round(seconds * 10);
+  const m = Math.floor(tenths / 600);
+  const s = (tenths % 600) / 10;
   return `${m}:${s.toFixed(1).padStart(4, '0')}`;
 }
 

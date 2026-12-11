@@ -2,6 +2,8 @@
   import { onMount } from 'svelte';
   import { hall, openDrawer, closeDrawer, can, setRbac } from '../state/hall.svelte.js';
 
+  let { hidden = false } = $props();
+
   const items = [
     { id: 'tonight', label: 'Tonight', ico: '🏮' },
     { id: 'bucket', label: 'Bucket', ico: '🪣' },
@@ -53,7 +55,7 @@
   }
 </script>
 
-<div class="dock-wrap">
+<div class="dock-wrap" class:idle={hidden} aria-hidden={hidden}>
   <nav class="dock" aria-label="Hall modules">
     <span class="dock-backdrop" aria-hidden="true"></span>
     <span class="dock-goo" bind:this={gooEl} aria-hidden="true">

@@ -9,6 +9,7 @@
     lightReset,
     lightAdvancePerformer,
     lightZoneTick,
+    lightElapsedNow,
     lightScheduleNow,
     setLightSlot,
     LIGHT_SLOTS,
@@ -42,16 +43,13 @@
   $effect(() => {
     if (!hall.light.open) return;
     let raf;
-    let last = performance.now();
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
-      const dt = Math.min(0.25, (now - last) / 1000);
-      last = now;
       untrack(() => {
         const l = hall.light;
         if (!l.open || !l.running || l.paused) return;
-        const next = Math.min(l.slotSeconds, l.elapsed + dt);
-        lightZoneTick(next);
+        // anchored to performance.now(), so boundaries stay sample-accurate
+        lightZoneTick(lightElapsedNow(now));
       });
     };
     raf = requestAnimationFrame(loop);

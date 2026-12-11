@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import {
     hall,
     initHall,
@@ -29,6 +29,8 @@
   import Gatekeeper from '$lib/components/Gatekeeper.svelte';
   import DownloadHub from '$lib/components/DownloadHub.svelte';
   import TheLight from '$lib/components/TheLight.svelte';
+  import StageStandby from '$lib/components/StageStandby.svelte';
+  import CoachTour from '$lib/components/CoachTour.svelte';
   import ToastStack from '$lib/components/ToastStack.svelte';
   import IntroCurtain from '$lib/components/IntroCurtain.svelte';
   import PhoneFrame from '$lib/components/PhoneFrame.svelte';
@@ -37,6 +39,24 @@
   import { SHOWS } from '$lib/data/demoHall.js';
 
   let canvas = $state(null);
+  let dockTicks = $state(0);
+  let dockTimer;
+
+  // the dock recesses after 6 s idle so persistent chrome stays header-only (<= 8vh)
+  function wakeDock() {
+    dockTicks += 1;
+    hall.dockIdle = false;
+    clearTimeout(dockTimer);
+    dockTimer = setTimeout(() => {
+      if (!hall.drawer && !hall.light.open) hall.dockIdle = true;
+    }, 6000);
+  }
+
+  // re-arm whenever a drawer or the light closes
+  $effect(() => {
+    const clear = !hall.drawer && !hall.light.open;
+    if (clear) untrack(wakeDock);
+  });
   let underlay = null;
   let searchOpen = $state(false);
   let helpOpen = $state(false);
@@ -77,6 +97,21 @@
     }, 120);
 
     clockTimer = setInterval(() => (hall.now = Date.now()), 1000);
+
+    wakeDock();
+    const wakeEvents = ['pointermove', 'pointerdown', 'keydown', 'focusin', 'wheel'];
+    for (const ev of wakeEvents) window.addEventListener(ev, wakeDock, { passive: true });
+
+    const goOffline = () => {
+      hall.netOnline = false;
+      toast('Offline — the hall, vault and engines keep running. Sync queues.', 'warn', 4200);
+    };
+    const goOnline = () => {
+      hall.netOnline = true;
+      toast('Back online — outbox will drain.', 'ok');
+    };
+    window.addEventListener('offline', goOffline);
+    window.addEventListener('online', goOnline);
 
     const onPointer = (e) => {
       const x = e.clientX;
@@ -190,6 +225,10 @@
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('deviceorientation', onOrientation);
       window.removeEventListener('keydown', onKey);
+      clearTimeout(dockTimer);
+      for (const ev of wakeEvents) window.removeEventListener(ev, wakeDock);
+      window.removeEventListener('offline', goOffline);
+      window.removeEventListener('online', goOnline);
       underlay?.dispose();
     };
   });
@@ -232,12 +271,15 @@
 {/if}
 
 {#snippet shell()}
-  <div class="app">
+  <div class="app" class:stage={hall.preset === 'stage'}>
     <HeaderBar />
     <main class="hall-surface" class:pushed={hall.drawer !== null}>
       <TonightBoard />
     </main>
-    <GooeyDock />
+    {#if hall.preset === 'stage' && !hall.light.open}
+      <StageStandby />
+    {/if}
+    <GooeyDock hidden={hall.dockIdle} />
 
     {#if hall.drawer === 'bucket'}
       <BucketDrawer />
@@ -254,6 +296,9 @@
     {/if}
 
     <TheLight />
+    {#if hall.preset === 'guided' && !hall.coach.seen && hall.ready && !hall.light.open}
+      <CoachTour />
+    {/if}
     <ToastStack />
   </div>
 {/snippet}
@@ -305,5 +350,14 @@
   }
   :global(.phone-screen .dock-wrap) {
     position: absolute;
+  }
+  :global(.phone-screen .stage-standby),
+  :global(.phone-screen .light-overlay) {
+    position: absolute;
+  }
+  .app.stage :global(.chrome-bar),
+  .app.stage :global(.dock-wrap),
+  .app.stage :global(.hall-surface) {
+    display: none;
   }
 </style>

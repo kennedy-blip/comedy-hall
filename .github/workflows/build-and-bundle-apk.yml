@@ -39,6 +39,9 @@ jobs:
       - name: JavaScript mirror vs golden vectors
         run: node scripts/check-golden.mjs
 
+      - name: Unit checks (vault · HLC/LWW · backoff · engine edges)
+        run: node scripts/check-units.mjs
+
       - name: Share-pack round-trip
         run: node scripts/check-packs.mjs
 
