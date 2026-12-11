@@ -137,6 +137,11 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace || ./gradlew assembleDebug --no-daemon --stacktrace
 
+      - name: Debug-signed sideload build
+        working-directory: android
+        continue-on-error: true
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
       - name: Collect APKs
         run: |
           mkdir -p artifacts
