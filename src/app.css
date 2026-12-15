@@ -1378,6 +1378,35 @@ table.data tr:last-child td { border-bottom: 0; }
   .seat .score { font-size: 6px; }
 }
 
+/* ------------------------------------------------------- Home Beacon (3rd-party)
+   The beacon injects fixed-position widgets into <body>. Keep its launcher clear of
+   the gooey dock, and hide its chrome entirely in Stage Mode so the stage stays
+   chrome-free. Everything here is additive: if the script never loads, no-ops. */
+
+.hb-launcher {
+  bottom: 96px !important;
+}
+
+.hb-notice {
+  top: 64px !important;
+}
+
+@media (min-width: 900px) {
+  .hb-launcher {
+    bottom: 92px !important;
+  }
+}
+
+body:has(.app.stage) .hb-launcher,
+body:has(.app.stage) .hb-notice {
+  display: none !important;
+}
+
+body:has(.light-overlay) .hb-launcher,
+body:has(.light-overlay) .hb-notice {
+  display: none !important;
+}
+
 /* scrollbars */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 8px; }

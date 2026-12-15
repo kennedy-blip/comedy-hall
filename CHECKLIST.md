@@ -141,6 +141,7 @@ the dock contributes **0 %** while idle and is transient while awake.
 | "SIMULATOR ACTIVE" / "demo audio" | meter + gatekeeper |
 | "Bootstrap Package — install the CI build for the native app" | `DownloadHub` |
 | "Demo content · no streaming catalog · CC0 synthesized audio" | `LaughLab`, README |
+| "One external script: Home Beacon (announcements/maintenance); the hall works without it" | `index.html`, README §Third-party beacon |
 
 ## 13. Installability & zero TypeScript
 

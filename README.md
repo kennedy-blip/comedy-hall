@@ -72,6 +72,16 @@ query the live Python runtime at `/api/parity`.
 | **Stage Mode** | Chrome-free standby screen, oversized RUN THE LIGHT pill, up-next chip, keyboard hints; closing the light returns to standby, `Exit stage mode` restores the hall. |
 | **Guided tour** | Four coach marks on first run (professional preset), dismissal persisted in the vault. |
 
+### Third-party beacon
+
+`index.html` loads one external script: **Home Beacon** (`home-beacon.js?v=2.2.0`,
+project `86aa5ce5…`), which posts heartbeats to the owner's Supabase project and can
+render a house announcement, a launcher button, or a maintenance overlay. It is
+`defer`, best-effort, and the hall works completely without it — offline, blocked by
+an extension, or in the native shell. Delete that one `<script>` tag to remove it.
+The launcher is offset above the gooey dock and hidden in Stage Mode and inside THE
+LIGHT; that is the only styling this repo applies to it.
+
 ### Honest labelling (by design)
 
 - Laugh events are **volume-burst detections**, not AI laughter recognition.

@@ -20,5 +20,16 @@
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
+    <!-- Home Beacon house client — third-party, deferred, best-effort.
+         Announcements/maintenance come from the beacon's Supabase project; the
+         hall stays fully functional if this script never loads (offline, blocked,
+         or native shell). Disable by deleting this one tag. -->
+    <script
+      defer
+      src="https://home-beacon.vercel.app/home-beacon.js?v=2.2.0"
+      data-project-id="86aa5ce5-d73e-489e-955a-00a010c745f9"
+      data-supabase-url="https://suaukmetnxjciwmejofj.supabase.co"
+      data-publishable-key="sb_publishable_nHxMdQ3LWqSOVOjxZHDWhQ_T8f0uZO-"
+    ></script>
   </body>
 </html>
